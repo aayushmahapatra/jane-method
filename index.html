@@ -1,0 +1,1655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="An unofficial crash course in Patrick Jane's skills from The Mentalist: 14 modules rated real or TV, a spoiler-gated season guide, drills and a reading library.">
+<title>The Jane Method</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500;1,6..96,700&family=IBM+Plex+Mono:wght@400;500&family=Libre+Franklin:wght@400;500;600&display=swap">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>
+/* Layout: a consultant's case file turned into a course. Opening trick up top, course map, 14 modules with a sticky index, season casebook, drills, library. Dark-first, brass accent like a stage-show marquee. */
+:root{
+  --bg:#0d1311; --surface:#141c19; --raised:#1a2420; --line:#27342e;
+  --fg:#e3e7e0; --muted:#94a198; --brass:#c9a54e; --brass-soft:rgba(201,165,78,.14);
+  --real:#72b98d; --mixed:#d6b35c; --tv:#d26a55;
+  --display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --body:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#eef0ea; --surface:#f8f9f5; --raised:#ffffff; --line:#d0d7cd;
+  --fg:#16201b; --muted:#56635c; --brass:#86651a; --brass-soft:rgba(134,101,26,.10);
+  --real:#2b7a4b; --mixed:#8f6b0c; --tv:#b23d2a; color-scheme:light;}}
+:root[data-theme="light"]{
+  --bg:#eef0ea; --surface:#f8f9f5; --raised:#ffffff; --line:#d0d7cd;
+  --fg:#16201b; --muted:#56635c; --brass:#86651a; --brass-soft:rgba(134,101,26,.10);
+  --real:#2b7a4b; --mixed:#8f6b0c; --tv:#b23d2a; color-scheme:light;}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3,h4{font-family:var(--display);font-weight:500;text-wrap:balance;line-height:1.1;margin:0}
+p{margin:0}
+a{color:var(--brass)}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.label.b{color:var(--brass)}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.btn{background:var(--brass);color:var(--bg);border:0;border-radius:3px;padding:10px 18px;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--brass)}
+.btn.small{padding:6px 12px;font-size:14px}
+
+/* Top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px 20px;flex-wrap:wrap;padding-block:18px;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--display);font-style:italic;font-size:21px}
+.top nav{display:flex;gap:18px;flex-wrap:wrap}
+.top nav a{color:var(--muted);text-decoration:none;font-size:14px}
+.top nav a:hover{color:var(--fg)}
+.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.watched{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.watched select{width:auto;padding:5px 8px;font-size:13px;border-color:var(--brass);color:var(--brass)}
+.prog{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.prog .bar{width:80px;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--brass);width:0}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;padding-block:60px 72px;align-items:start}
+.hero > *{min-width:0}
+.hero h1{font-size:clamp(44px,7vw,84px);letter-spacing:-.01em;margin-top:14px}
+.hero h1 em{color:var(--brass)}
+.hero .lede{margin-top:24px;font-size:18px;color:var(--muted);max-width:54ch}
+.hero .lede strong{color:var(--fg);font-weight:500}
+.facts{margin-top:32px;display:flex;gap:28px;flex-wrap:wrap}
+.facts div{display:flex;flex-direction:column;max-width:15ch}
+.facts b{font-family:var(--display);font-size:32px;font-weight:500;font-variant-numeric:tabular-nums}
+
+/* Panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:28px}
+.panel h3{font-size:26px;margin-top:6px}
+.sub{color:var(--muted);margin-top:6px;font-size:15px}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:18px}
+.field > span{font-size:14px;color:var(--muted)}
+select,input[type=text],textarea{background:var(--raised);border:1px solid var(--line);border-radius:3px;padding:9px 11px;width:100%}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:transparent;border-radius:99px;padding:6px 14px;cursor:pointer;font-size:14px;text-align:left}
+.chip[aria-pressed="true"]{border-color:var(--brass);background:var(--brass-soft);color:var(--brass)}
+.chip.right{border-color:var(--real);color:var(--real)}
+.chip.wrong{border-color:var(--tv);color:var(--tv)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.reading p{margin-top:12px;font-size:15.5px}
+.reading p:first-child{margin-top:16px;font-family:var(--display);font-style:italic;font-size:19px}
+.rate{display:flex;gap:6px;margin-top:10px}
+.rate button{width:42px;height:42px;border:1px solid var(--line);background:transparent;border-radius:3px;cursor:pointer;font-family:var(--mono)}
+.rate button:hover{border-color:var(--brass);color:var(--brass)}
+.reveal .big{font-family:var(--display);font-size:30px;margin-top:6px;line-height:1.15}
+.reveal ul{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:10px}
+.reveal li{border-left:2px solid var(--brass);padding-left:12px;font-size:14.5px}
+.reveal li .label{display:block;margin-bottom:2px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.compare div{background:var(--raised);border:1px solid var(--line);border-radius:3px;padding:12px}
+.compare b{font-family:var(--display);font-size:28px;font-weight:500;display:block;font-variant-numeric:tabular-nums}
+
+/* Section heads */
+section.block{padding-block:72px;border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:end;margin-bottom:40px}
+.head > *{min-width:0}
+.head h2{font-size:clamp(34px,4.6vw,54px);margin-top:8px}
+.head p{color:var(--muted);max-width:62ch}
+
+/* Course map */
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.part{border-top:2px solid var(--brass);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.part h3{font-size:24px}
+.part h3 span{font-family:var(--mono);font-size:13px;color:var(--brass);margin-right:8px;font-style:normal}
+.part p{color:var(--muted);font-size:14.5px}
+.part ol{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.part li a{display:flex;justify-content:space-between;gap:10px;text-decoration:none;color:var(--fg);font-size:15px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.part li a:hover{color:var(--brass)}
+.part li .n{font-family:var(--mono);font-size:12px;color:var(--muted);margin-right:8px}
+.part li .done-mark{color:var(--real);font-family:var(--mono);font-size:12px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:32px;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.d-real{background:var(--real)} .d-mixed{background:var(--mixed)} .d-tv{background:var(--tv)}
+
+/* Course body */
+.course{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;align-items:start}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 20px);display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 40px);overflow:auto;padding-right:6px}
+.toc .label{margin:14px 0 4px}
+.toc .label:first-child{margin-top:0}
+.toc a{color:var(--muted);text-decoration:none;font-size:14px;padding:3px 0 3px 10px;border-left:2px solid transparent;display:flex;justify-content:space-between;gap:8px}
+.toc a:hover{color:var(--fg)}
+.toc a.on{color:var(--brass);border-left-color:var(--brass)}
+.toc a.done::after{content:"✓";color:var(--real);font-size:12px}
+.mods{display:flex;flex-direction:column;gap:28px;min-width:0}
+.mod{background:var(--surface);border:1px solid var(--line);border-radius:4px;scroll-margin-top:20px}
+.mod > header{padding:28px 32px 22px;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.mod > header > div{min-width:0}
+.mod h3{font-size:clamp(30px,3.6vw,40px);margin-top:6px}
+.mod .lede{margin-top:10px;color:var(--muted);font-size:17px;max-width:62ch}
+.mod .meta{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.verdict{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.v-real{color:var(--real)} .v-mixed{color:var(--mixed)} .v-tv{color:var(--tv)}
+.mod .inner{padding:8px 32px 32px;display:flex;flex-direction:column;gap:28px}
+.lesson{display:flex;flex-direction:column;gap:26px;max-width:70ch}
+.lesson h4{font-size:23px;margin-bottom:8px}
+.lesson p + p{margin-top:10px}
+.lesson ul{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:7px}
+.lesson li::marker{color:var(--brass)}
+.lesson b{font-weight:600}
+.plan{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}
+.plan-wrap{overflow-x:auto}
+.plan td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.plan td:first-child{font-family:var(--mono);font-size:12px;color:var(--brass);white-space:nowrap}
+.plan td:nth-child(2){font-weight:600;white-space:nowrap}
+.box{border-radius:3px;padding:18px 20px}
+.box h5{margin:0 0 10px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.screen{background:var(--raised);border:1px solid var(--line)}
+.screen h5{color:var(--muted)}
+.screen ul,.ex ul,.refs ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.screen li{font-size:15px;display:flex;gap:12px;align-items:baseline}
+.screen li .s{font-family:var(--mono);font-size:11px;color:var(--brass);border:1px solid var(--brass);border-radius:99px;padding:1px 7px;flex:none}
+.gated{color:var(--muted);font-style:italic}
+.gated button{font-style:normal;margin-left:6px;background:none;border:0;color:var(--brass);cursor:pointer;text-decoration:underline;padding:0;font-size:14px}
+.ex{background:var(--brass-soft)}
+.ex h5{color:var(--brass)}
+.ex label{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+.ex input{margin-top:5px;accent-color:var(--brass);flex:none}
+.ex label.checked span{text-decoration:line-through;color:var(--muted)}
+.quiz h5{color:var(--muted)}
+.quiz .q + .q{margin-top:16px}
+.q p{font-size:15px;font-weight:500}
+.q .chips{margin-top:8px}
+.q .why{font-size:14px;color:var(--muted);margin-top:6px}
+.refs h5{color:var(--muted)}
+.refs li{font-size:15px;display:flex;gap:12px;align-items:baseline}
+.refs li > div{min-width:0}
+.kind{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 6px;flex:none;width:52px;text-align:center}
+.refs a{color:var(--fg);text-decoration-color:var(--line);text-underline-offset:3px}
+.refs a:hover{color:var(--brass)}
+.refs .why{display:block;color:var(--muted);font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid2 > *{min-width:0}
+.modfoot{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:20px}
+.btn.done{background:transparent;color:var(--real);border:1px solid var(--real)}
+
+/* Major system widget */
+.major{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.major input{width:180px;font-family:var(--mono)}
+.major output{font-family:var(--mono);color:var(--brass);font-size:15px}
+
+/* Seasons */
+.seasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.season{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.season header{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.season h3{font-size:34px}
+.season h3 i{color:var(--brass)}
+.season .facts2{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.season p{font-size:15px}
+.season .lesson-line{font-family:var(--display);font-style:italic;font-size:18px;color:var(--brass)}
+.season ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.season li{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--muted)}
+.season.locked{background:repeating-linear-gradient(135deg,var(--surface) 0 14px,var(--raised) 14px 28px)}
+.season .lockmsg{color:var(--muted);font-size:15px}
+
+/* Drills */
+.drills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.drills > *{min-width:0}
+.loci{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.locus{background:var(--raised);border:1px solid var(--line);border-radius:3px;padding:8px 10px;font-size:14px;display:flex;gap:8px;align-items:baseline;min-width:0}
+.locus .n{font-family:var(--mono);font-size:11px;color:var(--muted);flex:none}
+.locus b{font-weight:600;color:var(--brass)}
+.locus input{padding:5px 8px;font-size:14px}
+.locus.ok{border-color:var(--real)} .locus.miss{border-color:var(--tv)}
+.locus .ans{font-size:12px;color:var(--muted);display:block}
+.timer{font-family:var(--mono);font-size:28px;font-variant-numeric:tabular-nums;color:var(--brass)}
+.score{font-family:var(--display);font-size:40px;line-height:1}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:14px;flex-wrap:wrap}
+.toggle button{border:0;background:transparent;padding:6px 14px;cursor:pointer;font-size:14px}
+.toggle button[aria-pressed="true"]{background:var(--brass-soft);color:var(--brass)}
+.scene{margin-top:16px;border-radius:3px;overflow:hidden;border:1px solid var(--line);aspect-ratio:600/340;max-width:100%;position:relative;background:var(--raised)}
+.scene svg{display:block;width:100%;height:100%}
+.scene .cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:var(--raised);text-align:center;padding:16px}
+.cardstage{margin-top:16px;display:flex;align-items:center;justify-content:center;min-height:190px;background:var(--raised);border:1px solid var(--line);border-radius:3px}
+.pcard{width:110px;height:154px;border-radius:8px;background:#f6f4ee;border:1px solid #c9c4b6;display:flex;flex-direction:column;justify-content:space-between;padding:8px 10px;font-family:var(--display);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.pcard .c{font-size:44px;text-align:center;line-height:1}
+.pcard .r{font-size:22px;font-weight:700}
+.pcard .r.b{text-align:right;transform:rotate(180deg)}
+.pcard.red{color:#b5302a} .pcard.blk{color:#1b1b1b}
+.lever-s{font-family:var(--display);font-style:italic;font-size:21px;line-height:1.35;margin-top:18px;min-height:3.2em}
+
+/* Library */
+.lib{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.lib > div{min-width:0}
+.lib h3{font-size:24px;margin-bottom:12px}
+.lib ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14.5px}
+.lib a{color:var(--fg);text-decoration-color:var(--line);text-underline-offset:3px}
+.lib a:hover{color:var(--brass)}
+.lib .why{display:block;color:var(--muted);font-size:13.5px}
+.rule{font-family:var(--display);font-style:italic;font-size:clamp(26px,3.4vw,38px);max-width:28ch;line-height:1.2}
+footer{padding-block:32px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.fade{animation:fade .45s ease both}
+@keyframes fade{from{opacity:.0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.fade{animation:none}}
+
+@media (max-width:960px){
+  .course{grid-template-columns:1fr}
+  .toc{display:none}
+  .parts,.lib{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .hero,.head{grid-template-columns:1fr;gap:28px}
+  .drills,.seasons,.grid2{grid-template-columns:1fr}
+  .mod > header{flex-direction:column}
+  .mod .meta{flex-direction:row;align-items:center}
+}
+@media (max-width:520px){
+  .parts,.lib,.loci,.compare{grid-template-columns:1fr}
+  .panel,.season{padding:20px}
+  .mod > header{padding:22px 20px 18px}
+  .mod .inner{padding:4px 20px 24px}
+  .hero{padding-block:40px 48px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="top">
+    <div class="brand">The Jane Method</div>
+    <nav aria-label="Sections">
+      <a href="#course">Course</a>
+      <a href="#casebook">Seasons</a>
+      <a href="#drills">Drills</a>
+      <a href="#library">Library</a>
+    </nav>
+    <div class="controls">
+      <label class="watched" for="watched">Watched
+        <select id="watched">
+          <option value="0.5">Part of S1</option>
+          <option value="1">Through S1</option>
+          <option value="2">Through S2</option>
+          <option value="3">Through S3</option>
+          <option value="4">Through S4</option>
+          <option value="5">Through S5</option>
+          <option value="6">Through S6</option>
+          <option value="7">All 7 seasons</option>
+        </select>
+      </label>
+      <div class="prog" title="Modules completed"><span class="bar"><i id="prog-bar"></i></span><span id="prog-txt">0/14</span></div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <p class="label b">An unofficial crash course in Patrick Jane's skills</p>
+      <h1>There are no psychics. Only people <em>paying attention.</em></h1>
+      <p class="lede">Before he consulted for the CBI, Patrick Jane made a fortune pretending to talk to the dead. This course teaches the real skills behind his act in 14 modules: attention, memory, cold reading, body language, interviewing, influence, hypnosis, magic, cons and more. Each module says <strong>what holds up in the research and what is TV</strong>, gives you exercises and a quiz, and points to the best books and papers. Episode examples are hidden past the season you have watched.</p>
+      <div class="facts">
+        <div><b>14</b><span class="label">modules in six parts</span></div>
+        <div><b>~9 h</b><span class="label">of reading and exercises</span></div>
+        <div><b>5</b><span class="label">interactive drills</span></div>
+        <div><b>60+</b><span class="label">books, papers and sites</span></div>
+      </div>
+    </div>
+
+    <div class="panel" id="reading" aria-live="polite">
+      <div id="r-ask">
+        <p class="label b">Drill 1 · Let me read you</p>
+        <h3>Three quick choices, then I'll tell you who you are.</h3>
+        <label class="field"><span>Your birth month</span>
+          <select id="r-month">
+            <option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option selected>October</option><option>November</option><option>December</option>
+          </select>
+        </label>
+        <div class="field"><span>Pick the word that pulls at you</span>
+          <div class="chips" id="r-word">
+            <button class="chip" aria-pressed="true">Lantern</button><button class="chip" aria-pressed="false">River</button><button class="chip" aria-pressed="false">Key</button><button class="chip" aria-pressed="false">Bridge</button>
+          </div>
+        </div>
+        <div class="field"><span>A number from 1 to 9</span>
+          <div class="chips" id="r-num">
+            <button class="chip" aria-pressed="false">2</button><button class="chip" aria-pressed="false">3</button><button class="chip" aria-pressed="false">5</button><button class="chip" aria-pressed="true">7</button><button class="chip" aria-pressed="false">9</button>
+          </div>
+        </div>
+        <div class="row"><button class="btn" id="r-go">Read me</button></div>
+      </div>
+      <div id="r-out" hidden>
+        <p class="label b">Your reading</p>
+        <div class="reading" id="r-text"></div>
+        <p class="label" style="margin-top:22px">How accurate was that, 1 to 5?</p>
+        <div class="rate" id="r-rate"></div>
+      </div>
+      <div id="r-reveal" class="reveal" hidden>
+        <p class="label b">The reveal</p>
+        <p class="big">Every visitor gets that exact reading.</p>
+        <p class="sub">Only the opening line changes, and it just repeats your choices back to you. Your month, word and number did nothing. Here is what was really working on you:</p>
+        <div class="compare">
+          <div><span class="label">You rated it</span><b id="r-yours">–</b></div>
+          <div><span class="label">Forer's students, 1949</span><b>4.26</b></div>
+        </div>
+        <ul>
+          <li><span class="label b">Barnum statement</span>"You have a great deal of potential you haven't used yet." True of almost everyone, and it flatters.</li>
+          <li><span class="label b">Rainbow ruse</span>"Outgoing with the right people, but you need time alone." It covers a trait and its opposite, so it can't miss.</li>
+          <li><span class="label b">Fake specifics</span>The month and the number make it feel built for you. They carry no information.</li>
+          <li><span class="label b">Selective memory</span>You remember the lines that landed and forget the ones that didn't.</li>
+        </ul>
+        <div class="row"><a class="btn" href="#m-coldreading">Learn how in Module 4</a><button class="btn ghost" id="r-again">Try it on a friend</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="block" id="course">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label b">The course</p><h2>Fourteen modules, in the order they build</h2></div>
+      <p>Start at Part I. Attention and memory make everything after them easier. Each module takes 20 to 60 minutes to read and try. Tick off exercises and mark modules complete as you go; your progress stays in this browser.</p>
+    </div>
+    <div class="parts" id="parts"></div>
+    <div class="legend">
+      <span><i class="dot d-real"></i>Real: works as shown, with practice</span>
+      <span><i class="dot d-mixed"></i>Mixed: real core, exaggerated on screen</span>
+      <span><i class="dot d-tv"></i>Mostly TV: the research doesn't back it</span>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:56px">
+    <div class="course">
+      <nav class="toc" id="toc" aria-label="Modules"></nav>
+      <div class="mods" id="mods"></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="casebook">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label b">Season casebook</p><h2>All seven seasons, and what each one teaches</h2></div>
+      <p>Each season leans on different skills. Seasons past what you've watched stay hidden; change "Watched" at the top as you go. You're set to <b id="watched-label">part of season 1</b>.</p>
+    </div>
+    <div class="seasons" id="seasons"></div>
+  </div>
+</section>
+
+<section class="block" id="drills">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label b">Drills</p><h2>Train the parts that are real</h2></div>
+      <p>Drill 1 is the reading at the top of the page. These four train memory, observation, counting and spotting influence. Each round is new, so repeat them daily.</p>
+    </div>
+    <div class="drills">
+      <div class="panel" id="palace">
+        <p class="label b">Drill 2 · Memory palace · Module 3</p>
+        <h3>Ten items, ninety seconds</h3>
+        <p class="sub" id="mp-sub"></p>
+        <div class="toggle" role="group" aria-label="Mode">
+          <button id="mp-mode-palace" aria-pressed="true">With route</button>
+          <button id="mp-mode-plain" aria-pressed="false">Plain list (control)</button>
+        </div>
+        <div id="mp-stage"></div>
+        <div class="row" id="mp-controls"></div>
+      </div>
+
+      <div class="panel" id="observe">
+        <p class="label b">Drill 3 · Ten-second scan · Module 1</p>
+        <h3>Look at the desk, then answer five questions</h3>
+        <p class="sub">Every round is a new scene. Scan in a fixed order: wall left to right, then desk left to right.</p>
+        <div class="scene">
+          <div id="ob-svg"></div>
+          <div class="cover" id="ob-cover"><span class="label">Scene hidden</span><span>Press start. You get 10 seconds.</span></div>
+        </div>
+        <div id="ob-qs"></div>
+        <div class="row" id="ob-controls"></div>
+      </div>
+
+      <div class="panel" id="count">
+        <p class="label b">Drill 4 · Count the cards · Module 12</p>
+        <h3>Keep the Hi-Lo count</h3>
+        <p class="sub">2–6 is +1, 7–9 is 0, and 10, J, Q, K, A is −1. Twenty cards are dealt. Keep the running count in your head, then enter it.</p>
+        <div class="toggle" role="group" aria-label="Speed" id="cc-speed">
+          <button data-ms="1500" aria-pressed="true">Slow</button>
+          <button data-ms="900" aria-pressed="false">Medium</button>
+          <button data-ms="500" aria-pressed="false">Fast</button>
+        </div>
+        <div class="cardstage" id="cc-stage"><span class="sub">Cards appear here.</span></div>
+        <div class="row" id="cc-controls"></div>
+      </div>
+
+      <div class="panel" id="lever">
+        <p class="label b">Drill 5 · Name the lever · Module 7</p>
+        <h3>Which persuasion principle is this?</h3>
+        <p class="sub">Six real-world situations. Pick the principle at work.</p>
+        <p class="lever-s" id="lv-s"></p>
+        <div class="chips" id="lv-opts" style="margin-top:14px"></div>
+        <div class="row" id="lv-controls"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="library">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label b">Library</p><h2>Where to go next</h2></div>
+      <p>Every reference in the course in one place. If you only read three, start with <i>Moonwalking with Einstein</i> (memory), <i>Influence</i> (persuasion) and <i>Tricks of the Mind</i> (mentalism from the inside). Book links go to Open Library, where many can be borrowed free.</p>
+    </div>
+    <div class="lib" id="lib"></div>
+    <div style="margin-top:56px">
+      <p class="label b">Jane's real lesson</p>
+      <p class="rule" style="margin-top:12px">He spent years fooling people, and the rest of his life exposing the people who still do. Learn the tricks so they stop working on you.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>An unofficial fan study. Not affiliated with The Mentalist, CBS or Warner Bros. Episode facts checked against the Wikipedia season pages.</span>
+    <span>v2 · all seven seasons</span>
+  </footer>
+</div>
+
+<script>
+// Course content for The Jane Method. Each module: lesson blocks, exercises, quiz, references.
+// `jane` entries are filled per season so the spoiler gate can hide them: [season, text].
+window.COURSE = {
+  parts: [
+    { id: 'I',   name: 'See',             blurb: 'Attention and inference. Everything else depends on noticing.' },
+    { id: 'II',  name: 'Remember',        blurb: 'Hold on to what you notice. The most trainable skill here.' },
+    { id: 'III', name: 'Read people',     blurb: 'Cold reading, body language and lies: what works and what is myth.' },
+    { id: 'IV',  name: 'Influence',       blurb: 'Persuasion, suggestion and misdirection, the tools Jane uses on people.' },
+    { id: 'V',   name: 'Defend',          blurb: 'How cons and fake psychics work, so they stop working on you.' },
+    { id: 'VI',  name: 'Play & integrate',blurb: 'Odds, empathy, ethics, and an eight-week plan that ties it together.' }
+  ],
+
+  modules: [
+  /* ---------------------------------------------------------------- 1 */
+  {
+    id: 'attention', part: 'I', title: 'Attention', minutes: 35, verdict: 'real',
+    lede: 'You see far less than you think. The first skill is knowing where your attention goes, then pointing it on purpose.',
+    lesson: [
+      { h: 'You are blind to most of the scene', p: [
+        'In 1999 Daniel Simons and Christopher Chabris asked people to count basketball passes in a short video. Partway through, a person in a gorilla suit walks into the middle of the game, thumps their chest and walks off. About half the viewers never saw it. This is <b>inattentional blindness</b>: when attention is busy, things in plain view do not reach awareness.',
+        'A close cousin is <b>change blindness</b>. In field experiments, a stranger asking for directions was swapped for a different person mid-conversation, and many people did not notice. The brain does not record a full picture. It records a rough summary and fills in the rest from expectation.',
+        'Jane\'s edge is not better eyes. It is that he expects to miss things, so he looks deliberately.'
+      ]},
+      { h: 'Separate what you see from what you think', p: [
+        'Amy Herman, who teaches observation to police, FBI agents and doctors using paintings, makes students describe a picture in two passes. First only facts: "a woman, seated, left hand on a letter, window behind her." Then interpretations: "she has had bad news." Mixing the two is how people convince themselves they saw something they only inferred.',
+        'A useful template for the facts pass is <b>who, what, where, when</b>, then the details that do not fit.'
+      ]},
+      { h: 'Scan in a fixed order', list: [
+        '<b>Room:</b> left to right, top to bottom. Wall, then surfaces, then floor. The order matters less than always using the same one, so gaps become obvious.',
+        '<b>Person:</b> head to feet. Face and hair, hands (rings, nails, calluses, ink, tremor), clothing (fit, wear, cost, care), shoes, then what they carry.',
+        '<b>Group:</b> who stands near whom, who looks at whom when someone speaks, who stays at the edge.',
+        '<b>Anomalies:</b> the one thing that does not match the rest. A worn wallet with an expensive watch. A clean kitchen with one dirty mug.'
+      ]},
+      { h: 'Baselines beat single clues', p: [
+        'A detail means something only against what is normal for that place or person. Someone fidgeting tells you little. Someone who has been still for ten minutes and starts fidgeting when a name comes up tells you much more. Learn the baseline first, then watch for changes.'
+      ]},
+      { h: 'Kim\'s Game', p: [
+        'In Rudyard Kipling\'s novel <i>Kim</i>, the boy is trained by being shown a tray of objects for a minute and asked to list them from memory. Scouts, police trainees and military snipers still use versions of it. It is the simplest observation drill there is, and Drill 3 on this page is a version of it.'
+      ]}
+    ],
+    exercises: [
+      'Watch the Simons selective attention video (in Go deeper), even if you know the trick. Then watch it again and count what else you missed.',
+      'Kim\'s Game: have someone put 15 small objects on a tray. Look for 60 seconds, cover it, and list them. Repeat weekly and track your score.',
+      'Pick a painting online. Spend five minutes writing only facts, then five minutes writing interpretations. Compare.',
+      'On a route you take every day, name three things that changed since yesterday.'
+    ],
+    quiz: [
+      { q: 'In the gorilla study, roughly how many viewers missed the gorilla?', o: ['About 5%', 'About half', 'Almost everyone'], a: 1, why: 'Around 50% missed it while counting passes.' },
+      { q: 'What should you write down first when observing?', o: ['What it means', 'Only what you can see', 'Your gut feeling'], a: 1, why: 'Facts first, interpretation second, so you know which is which.' },
+      { q: 'Why does a baseline matter?', o: ['It makes single clues reliable', 'Changes from normal mean more than any one behaviour', 'It lets you skip the scan'], a: 1, why: 'A behaviour only stands out relative to what is normal for that person.' }
+    ],
+    refs: [
+      { t: 'Simons & Chabris (1999), Gorillas in our midst', u: 'https://doi.org/10.1068/p281059', k: 'Paper', why: 'The original inattentional blindness study.' },
+      { t: 'The selective attention test (video)', u: 'https://www.youtube.com/watch?v=vJG698U2Mvo', k: 'Video', why: 'Try it before reading about it.' },
+      { t: 'Amy Herman, Visual Intelligence', u: 'https://openlibrary.org/search?q=Visual+Intelligence+Amy+Herman', k: 'Book', why: 'Observation training from art, used by police and doctors.' },
+      { t: 'Maria Konnikova, Mastermind: How to Think Like Sherlock Holmes', u: 'https://openlibrary.org/search?q=Mastermind+How+to+Think+Like+Sherlock+Holmes', k: 'Book', why: 'Attention and reasoning, with the psychology behind fictional detectives.' }
+    ],
+    jane: []
+  },
+
+  /* ---------------------------------------------------------------- 2 */
+  {
+    id: 'inference', part: 'I', title: 'Inference', minutes: 40, verdict: 'mixed',
+    lede: 'Noticing is half the job. The other half is reasoning from a clue to a conclusion without fooling yourself.',
+    lesson: [
+      { h: 'Inference to the best explanation', p: [
+        'Detectives, fictional and real, use <b>abduction</b>: start from an observation and work back to the explanation that best accounts for it. The trap is stopping at the first explanation that fits. The fix is a rule: <b>for every clue, generate at least two explanations</b> before you pick one.',
+        'Calluses on the fingertips of the left hand could mean a guitarist. They could also mean a violinist, a cellist or someone who does a lot of rope work. Which is most likely depends on the next clue, and on how common each is.'
+      ]},
+      { h: 'Base rates: how common is it?', p: [
+        'If a quiet, tidy, bookish person could be either a librarian or a salesperson, most people guess librarian. But there are many more salespeople than librarians, so even among quiet, tidy, bookish people, salespeople may outnumber librarians. Ignoring how common each option is in general is called <b>base rate neglect</b>. Kahneman and Tversky showed people do it all the time.',
+        'Ask "how common is this in general?" before "how well does it fit?"'
+      ]},
+      { h: 'The deduction chain problem', p: [
+        'TV detectives chain inferences: tan line, so recently travelled, so wealthy, so lying about money. If each step is 80% likely, three steps together are only about 51% likely (0.8 × 0.8 × 0.8). Confidence should shrink with every link. On screen it grows.',
+        'Real reasoners keep each conclusion as a probability and look for a test that could prove it wrong.'
+      ]},
+      { h: 'Biases that hijack reasoning', list: [
+        '<b>Confirmation bias:</b> once you have a theory you notice evidence for it and skip evidence against it.',
+        '<b>Anchoring:</b> the first number or story you hear drags your later judgement toward it.',
+        '<b>Overconfidence:</b> people who say they are 90% sure are right far less than 90% of the time.',
+        '<b>Story bias:</b> a coherent story feels true even when every part is a guess.'
+      ]},
+      { h: 'Calibration: keep score on yourself', p: [
+        'Philip Tetlock\'s research on forecasting found that the best predictors wrote down probabilities, updated them in small steps as evidence came in, and checked how often their 70% calls came true. You can do the same with everyday guesses: "70% this person is a teacher." Then find out. Over a month you will learn whether your 70% means 70%.'
+      ]}
+    ],
+    exercises: [
+      'Two-explanation rule: for one week, every time you infer something about a stranger, write a second explanation that also fits.',
+      'Calibration journal: make five predictions a day with a percentage (weather, meetings, sports, people). Score them at the end of each week.',
+      'Take one inference chain from a detective show and estimate the odds of each step. Multiply them.'
+    ],
+    quiz: [
+      { q: 'Three inferences each 80% likely. How likely is the full chain?', o: ['About 80%', 'About 51%', 'About 24%'], a: 1, why: '0.8 × 0.8 × 0.8 = 0.512.' },
+      { q: 'What is base rate neglect?', o: ['Ignoring how common something is in general', 'Forgetting the first clue', 'Trusting a single witness'], a: 0, why: 'Judging only by fit and ignoring how common each option is.' },
+      { q: 'Best defence against confirmation bias?', o: ['Trust your first instinct', 'Look for evidence that would prove you wrong', 'Collect more supporting evidence'], a: 1, why: 'Seek out what would disprove the theory.' }
+    ],
+    refs: [
+      { t: 'Daniel Kahneman, Thinking, Fast and Slow', u: 'https://openlibrary.org/search?q=Thinking+Fast+and+Slow', k: 'Book', why: 'Base rates, anchoring and the two modes of thinking.' },
+      { t: 'Tversky & Kahneman (1974), Judgment under uncertainty', u: 'https://doi.org/10.1126/science.185.4157.1124', k: 'Paper', why: 'The classic paper on heuristics and biases.' },
+      { t: 'Tetlock & Gardner, Superforecasting', u: 'https://openlibrary.org/search?q=Superforecasting+Tetlock', k: 'Book', why: 'How the best forecasters reason and keep score.' },
+      { t: 'Julia Galef, The Scout Mindset', u: 'https://openlibrary.org/search?q=The+Scout+Mindset', k: 'Book', why: 'Wanting to see what is true over what you hope is true.' }
+    ],
+    jane: []
+  },
+
+  /* ---------------------------------------------------------------- 3 */
+  {
+    id: 'memory', part: 'II', title: 'Memory', minutes: 60, verdict: 'real',
+    lede: 'Memory feats look like talent. They are technique, and the techniques are old, simple and well tested.',
+    lesson: [
+      { h: 'Why you forget', p: [
+        'In the 1880s Hermann Ebbinghaus memorised lists of nonsense syllables and tested himself at intervals. He found that most of what we learn is lost within a day or two unless it is reviewed. The fix is <b>spaced repetition</b>: review just as you are about to forget, at growing intervals (one day, three days, a week, a month). A large 2006 review of the research confirmed that spacing beats cramming for long-term retention.',
+        'The other fix is to change how you encode. The brain keeps vivid, meaningful, spatial things far better than abstract ones. Every memory technique turns abstract information into vivid images in places.'
+      ]},
+      { h: 'The method of loci (memory palace)', p: [
+        'The story goes that the Greek poet Simonides survived a banquet hall collapse and identified the crushed guests by remembering where each had sat. The technique built on it is 2,500 years old, and it is how most memory champions work.'
+      ], list: [
+        '<b>Choose a route</b> you know cold: your home, your walk to work. Fix 10 to 20 stops in order (front door, mat, mirror, coat hook…).',
+        '<b>Make an image</b> for each item. Make it exaggerated, moving, absurd, multi-sensory. Not "a pineapple" but "a giant pineapple jammed in the front door, spraying juice in your face."',
+        '<b>Make it interact</b> with the stop. The link between the image and the place is what you recall.',
+        '<b>Walk the route</b> in your head to recall. Then review it later the same day and the next day.'
+      ]},
+      { h: 'The evidence', p: [
+        'In a 2017 study in <i>Neuron</i>, Martin Dresler and colleagues trained ordinary people with the method of loci for 30 minutes a day over six weeks. Their recall of a 72-word list rose from about 26 to about 62 words, and their brain connectivity patterns shifted toward those of memory champions. Four months later they still remembered far more than the control groups.'
+      ]},
+      { h: 'The major system: memorising numbers', p: [
+        'Numbers are hard to picture, so you turn digits into consonant sounds, then add vowels to make words. Each digit has one sound family:'
+      ], list: [
+        '<b>0</b> s, z &nbsp;·&nbsp; <b>1</b> t, d &nbsp;·&nbsp; <b>2</b> n &nbsp;·&nbsp; <b>3</b> m &nbsp;·&nbsp; <b>4</b> r',
+        '<b>5</b> l &nbsp;·&nbsp; <b>6</b> j, sh, ch &nbsp;·&nbsp; <b>7</b> k, hard g &nbsp;·&nbsp; <b>8</b> f, v &nbsp;·&nbsp; <b>9</b> p, b',
+        'So 32 is m-n: <b>moon</b>. 91 is p-t: <b>pot</b>. 74 is k-r: <b>car</b>. A phone number becomes a short story placed along a route.',
+        'Vowels and w, h, y count for nothing. Use the converter below to try it.'
+      ], widget: 'major' },
+      { h: 'Names and faces', list: [
+        '<b>Actually hear it.</b> Most "forgotten" names were never heard. Repeat it back when introduced.',
+        '<b>Turn the name into an image</b> (Rigsby → rig + bee, Lisbon → Lisbon the city).',
+        '<b>Pin the image to a feature</b> of their face: a bee buzzing around his eyebrows.',
+        '<b>Use it</b> twice in the conversation and once when leaving. Harry Lorayne taught this method for decades.'
+      ]},
+      { h: 'Cards and long sequences', p: [
+        'Memory athletes memorise a shuffled deck in well under a minute, and the best in under 15 seconds. They usually use a <b>PAO system</b> (person, action, object): each card is a person doing an action with an object, and three cards combine into one image in one place. It takes months to build. The palace and major system get you most of the way for everyday use.'
+      ]}
+    ],
+    exercises: [
+      'Build your first palace: write down a 20-stop route through your home. Walk it physically once.',
+      'Memorise a 10-item shopping list with the palace, and shop without the list.',
+      'Learn the 10 major system sounds today. Tomorrow, make words for 00 to 20.',
+      'At your next gathering, use the name method on three new people, then check yourself the next day.',
+      'Do Drill 2 (memory palace) daily for a week. Run the plain-list mode once first as your baseline.'
+    ],
+    quiz: [
+      { q: 'In the major system, what does 41 encode as?', o: ['r-t (e.g. "rat")', 'm-n (e.g. "moon")', 'l-s (e.g. "lace")'], a: 0, why: '4 is r, 1 is t or d. "Rat", "road", "red".' },
+      { q: 'What makes a memory palace image work best?', o: ['Plain and accurate', 'Vivid, absurd and interacting with the place', 'Written down beside the route'], a: 1, why: 'Odd, sensory, interactive images are the ones that stick.' },
+      { q: 'Best review schedule for long-term memory?', o: ['Cram the night before', 'Growing intervals: a day, a few days, a week', 'Once, very carefully'], a: 1, why: 'Spaced repetition at growing intervals.' }
+    ],
+    refs: [
+      { t: 'Joshua Foer, Moonwalking with Einstein', u: 'https://openlibrary.org/search?q=Moonwalking+with+Einstein', k: 'Book', why: 'A journalist trains for a year and wins the US Memory Championship. The best introduction.' },
+      { t: 'Harry Lorayne & Jerry Lucas, The Memory Book', u: 'https://openlibrary.org/search?q=The+Memory+Book+Lorayne+Lucas', k: 'Book', why: 'The classic manual for names, numbers and the major system.' },
+      { t: 'Dominic O\'Brien, How to Develop a Brilliant Memory Week by Week', u: 'https://openlibrary.org/search?q=How+to+Develop+a+Brilliant+Memory+Week+by+Week', k: 'Book', why: 'A structured 52-week course by an eight-time world champion.' },
+      { t: 'Dresler et al. (2017), Mnemonic training reshapes brain networks', u: 'https://doi.org/10.1016/j.neuron.2017.02.003', k: 'Paper', why: 'The six-week training study.' },
+      { t: 'Cepeda et al. (2006), Distributed practice in verbal recall tasks', u: 'https://doi.org/10.1037/0033-2909.132.3.354', k: 'Paper', why: 'The big review showing spacing beats cramming.' },
+      { t: 'Art of Memory forum', u: 'https://artofmemory.com', k: 'Site', why: 'Community, wiki and training tools for memory techniques.' }
+    ],
+    jane: []
+  },
+
+  /* ---------------------------------------------------------------- 4 */
+  {
+    id: 'coldreading', part: 'III', title: 'Cold & hot reading', minutes: 45, verdict: 'real',
+    lede: 'Jane\'s first career. A reading feels like mind reading because the person being read does most of the work.',
+    lesson: [
+      { h: 'How a cold reading works', p: [
+        'A cold reading is a conversation that feels like the reader is revealing things but is mostly the subject (the "sitter") filling in gaps. Psychologist Ray Hyman, who read palms professionally as a young man, broke it down in 1977. He had come to believe his own readings, until a mentor suggested he say the opposite of what the palm "said". The sitters were just as impressed, and Hyman realised the palm had nothing to do with it.'
+      ]},
+      { h: 'The toolkit', list: [
+        '<b>Barnum statements:</b> true of almost anyone, and usually flattering. "You have a lot of potential you haven\'t used."',
+        '<b>The rainbow ruse:</b> a trait and its opposite in one line. "You can be very sociable, but you guard your private time." (Ian Rowland\'s term.)',
+        '<b>Fishing:</b> questions dressed as statements. "I\'m getting a J name, or a sound like J… does that mean something?" The sitter supplies the answer.',
+        '<b>Shotgunning:</b> many quick guesses, then build on whichever gets a reaction. The misses are forgotten.',
+        '<b>Stereotype statements:</b> guesses based on age and life stage. A woman in her fifties: "there\'s a box of old photos you keep meaning to sort." (Rowland calls these Jacques statements.)',
+        '<b>Reading reactions:</b> leaning in, nodding, a breath held, eyes going wet. The reader steers by them.',
+        '<b>The sitter\'s memory:</b> afterwards people remember "she knew my grandmother\'s name" when what she said was "an older woman, maybe a grandmother, with an M or N."'
+      ]},
+      { h: 'Hot reading: research disguised as a gift', p: [
+        'Hot reading uses information gathered in advance. In 1986 the magician and investigator James Randi showed that the television faith healer Peter Popoff was receiving names and illnesses through a hidden earpiece, read to him by his wife from cards the audience had filled in before the show. Randi played the intercepted radio recording on national TV.',
+        'Today hot reading is easier than ever: public social media, search results, a quick look at a car or a house. If a stranger seems to know too much, ask yourself where they could have looked it up.'
+      ]},
+      { h: 'Why it matters', p: [
+        'Readings land hardest on people who want them to be true: the grieving, the worried, the lonely. That is why fake mediums do real harm, and why Jane, who knows that first-hand, spends the series exposing them. Learn cold reading the way a locksmith learns locks: to understand your own vulnerability.'
+      ]}
+    ],
+    exercises: [
+      'Write 12 lines, three in each category: Barnum statement, rainbow ruse, fishing question, stereotype statement.',
+      'With a friend who agrees to it, give a two-minute "reading" from your list. Then tell them the truth and ask which lines felt most personal.',
+      'Watch a TV psychic reading online. Count the hits, the misses and the questions. Compare what the sitter says afterwards with what was actually said.',
+      'Look yourself up the way a hot reader would. What could a stranger learn in five minutes?'
+    ],
+    quiz: [
+      { q: '"I\'m sensing an older man, a father figure, with heart or chest trouble." Which technique?', o: ['Barnum statement', 'Fishing plus stereotype', 'Hot reading'], a: 1, why: 'A common age-related guess, phrased to get the sitter to fill in details.' },
+      { q: 'How was Peter Popoff exposed?', o: ['A hidden earpiece fed by his wife', 'A polygraph test', 'A former employee\'s diary'], a: 0, why: 'Randi intercepted the radio transmissions.' },
+      { q: 'What did Hyman discover when he said the opposite of his palm reading?', o: ['People stopped believing', 'People were just as impressed', 'The palm lines changed'], a: 1, why: 'The content barely mattered. The sitter did the work.' }
+    ],
+    refs: [
+      { t: 'Ian Rowland, The Full Facts Book of Cold Reading', u: 'https://ianrowland.com', k: 'Book', why: 'The most detailed manual on cold reading, by a mentalist who teaches it.' },
+      { t: 'Ray Hyman, "Cold reading: how to convince strangers that you know all about them" (1977)', u: 'https://skepticalinquirer.org', k: 'Paper', why: 'The classic essay, first published in The Zetetic (now Skeptical Inquirer).' },
+      { t: 'James Randi, The Faith Healers', u: 'https://openlibrary.org/search?q=The+Faith+Healers+Randi', k: 'Book', why: 'The Popoff investigation and others.' },
+      { t: 'Derren Brown, Tricks of the Mind', u: 'https://openlibrary.org/search?q=Tricks+of+the+Mind+Derren+Brown', k: 'Book', why: 'A mentalist explains cold reading, suggestion, memory and magic.' },
+      { t: 'Forer (1949), The fallacy of personal validation', u: 'https://doi.org/10.1037/h0059240', k: 'Paper', why: 'The study behind Drill 1.' }
+    ],
+    jane: []
+  },
+
+  /* ---------------------------------------------------------------- 5 */
+  {
+    id: 'bodylanguage', part: 'III', title: 'Body language', minutes: 40, verdict: 'mixed',
+    lede: 'Bodies do leak feelings. They leak them noisily, and most of the famous rules are wrong.',
+    lesson: [
+      { h: 'What bodies reliably show', p: [
+        'Nonverbal behaviour is good at showing <b>comfort and discomfort</b>, <b>engagement</b>, and <b>changes in state</b>. Someone who leans away, angles their feet to the door, or touches their neck when a topic comes up is likely less comfortable with it. Joe Navarro, a former FBI agent, built a practical guide around this comfort/discomfort idea. It is a good starting point, as long as you treat the signs as clues, not proof.'
+      ]},
+      { h: 'What the research says about faces', p: [
+        'Paul Ekman argued that a few basic emotions (anger, fear, disgust, sadness, happiness, surprise, and later contempt) have universal facial expressions. Later researchers, including Lisa Feldman Barrett, found the link between face and feeling is much weaker and more context-dependent than that. People scowl when they are concentrating, and smile when they are nervous.',
+        'Microexpressions, very brief flashes of real emotion, do happen. But in a 2008 study by Stephen Porter and Leanne ten Brinke, full microexpressions were rare and showed up in honest people too. They are not a reliable lie detector.'
+      ]},
+      { h: 'Myths to drop', list: [
+        '<b>Crossed arms mean defensive.</b> Often it means cold, comfortable or habitual.',
+        '<b>Eyes up and to the right mean lying.</b> Tested directly by Richard Wiseman\'s team in 2012. No link.',
+        '<b>Liars avoid eye contact.</b> A 2003 review of 120 samples (DePaulo and colleagues) found eye contact barely differs between liars and truth-tellers. Many liars hold your gaze on purpose.',
+        '<b>Touching the nose means lying.</b> No good evidence.'
+      ]},
+      { h: 'The rules that hold up', list: [
+        '<b>Baseline first.</b> Watch how someone behaves when relaxed, then look for change.',
+        '<b>Clusters, not single signs.</b> Three changes together mean more than one.',
+        '<b>Context.</b> A cold room, a tight chair, a bad back and a culture you do not know all change body language.',
+        '<b>Timing.</b> A change that comes right after a specific question is more meaningful than one that drifts in.',
+        '<b>Ask, don\'t conclude.</b> Treat a signal as a reason to ask another question.'
+      ]}
+    ],
+    exercises: [
+      'Watch five minutes of an interview show with the sound off. Write down what you think each person feels. Rewatch with sound and score yourself.',
+      'In conversations this week, note one person\'s baseline: their usual gestures, posture and pace.',
+      'Next time you think you have spotted a "tell", write down two other explanations for it.'
+    ],
+    quiz: [
+      { q: 'Does looking up and to the right indicate lying?', o: ['Yes, for right-handed people', 'No, tested and not supported', 'Only under stress'], a: 1, why: 'Wiseman et al. (2012) found no relationship.' },
+      { q: 'Which is the most reliable approach?', o: ['Learn a list of lying signs', 'Watch for changes from baseline, in clusters, in context', 'Focus on microexpressions'], a: 1, why: 'Single signs are noise. Changes, clusters and context matter.' },
+      { q: 'What do nonverbal signals show most reliably?', o: ['Whether someone is lying', 'Comfort, discomfort and engagement', 'Exact thoughts'], a: 1, why: 'State, not specific truths.' }
+    ],
+    refs: [
+      { t: 'Joe Navarro, What Every Body Is Saying', u: 'https://openlibrary.org/search?q=What+Every+Body+Is+Saying', k: 'Book', why: 'Practical comfort/discomfort reading. Read it alongside the research below.' },
+      { t: 'Lisa Feldman Barrett, How Emotions Are Made', u: 'https://openlibrary.org/search?q=How+Emotions+Are+Made', k: 'Book', why: 'The case against universal facial expressions.' },
+      { t: 'Paul Ekman, Emotions Revealed', u: 'https://openlibrary.org/search?q=Emotions+Revealed+Ekman', k: 'Book', why: 'The universal-expressions view, from its main advocate.' },
+      { t: 'DePaulo et al. (2003), Cues to deception', u: 'https://doi.org/10.1037/0033-2909.129.1.74', k: 'Paper', why: 'Big review of which behaviours differ between liars and truth-tellers. Most barely do.' },
+      { t: 'Porter & ten Brinke (2008), Reading between the lies', u: 'https://doi.org/10.1111/j.1467-9280.2008.02116.x', k: 'Paper', why: 'How rare real microexpressions are.' },
+      { t: 'Wiseman et al. (2012), The eyes don\'t have it', u: 'https://doi.org/10.1371/journal.pone.0040259', k: 'Paper', why: 'Testing the eye-movement lying myth.' }
+    ],
+    jane: []
+  },
+
+  /* ---------------------------------------------------------------- 6 */
+  {
+    id: 'lies', part: 'III', title: 'Lies & interviews', minutes: 50, verdict: 'tv',
+    lede: 'Nobody can spot a lie from a face. What works is getting people to talk, then checking what they say.',
+    lesson: [
+      { h: 'The 54% problem', p: [
+        'In a 2006 meta-analysis of 206 studies, Charles Bond and Bella DePaulo found people tell lies from truth correctly about 54% of the time. Police officers, judges and customs officers do little better than students. Confidence and accuracy are barely related. That is the starting point: the flinch-and-gotcha moment on TV is fiction.'
+      ]},
+      { h: 'What does work: make lying harder', list: [
+        '<b>Raise the mental load.</b> Lying takes more effort than telling the truth. Asking people to tell their story in reverse order, or to keep eye contact while they talk, makes liars struggle more than truth-tellers. Aldert Vrij\'s research is the main source here.',
+        '<b>Ask unexpected questions.</b> Liars rehearse the obvious ones. "Sketch the restaurant layout" or "who sat closest to the window?" is hard to prepare for.',
+        '<b>Strategic Use of Evidence (SUE).</b> Do not reveal what you know. Let the person tell their full story first, then introduce evidence one piece at a time. Liars contradict evidence they did not know you had. Developed by Pär Anders Granhag and Maria Hartwig.',
+        '<b>Ask for checkable details.</b> Truth-tellers offer details that can be verified (who, receipts, cameras). Liars offer vivid but uncheckable ones. This is called the verifiability approach.'
+      ]},
+      { h: 'Interviewing witnesses: the Cognitive Interview', p: [
+        'Ronald Fisher and Edward Geiselman designed the Cognitive Interview to help honest witnesses remember more, and it reliably draws out substantially more correct detail than a standard police interview. Its steps:'
+      ], list: [
+        '<b>Rebuild the context:</b> ask them to picture where they were, the light, the sounds, how they felt.',
+        '<b>Report everything,</b> even details that seem trivial.',
+        '<b>Change the order:</b> tell it backwards or from the middle.',
+        '<b>Change perspective:</b> describe it as someone else in the room would have seen it.',
+        '<b>Let them talk.</b> Do not interrupt, and use open questions.'
+      ]},
+      { h: 'Interrogation, bluffs and false confessions', p: [
+        'Many US police forces trained in the Reid technique, a confrontational method that includes presenting the suspect\'s guilt as certain and minimising the crime. England and Wales moved to the <b>PEACE</b> model in the early 1990s (Preparation and planning, Engage and explain, Account, Closure, Evaluate), which focuses on gathering information over getting a confession.',
+        'The reason was false confessions. Saul Kassin\'s lab studies showed people would confess to something they did not do when faced with fake evidence. The Innocence Project reports that false confessions played a part in roughly a quarter or more of US wrongful convictions later overturned by DNA. Jane\'s bluffs are entertaining. In the real world the same tactic catches innocent people too.'
+      ]}
+    ],
+    exercises: [
+      'Play "two truths and a lie" with SUE: hold back questions until they have told all three stories, then probe for checkable details.',
+      'Run a Cognitive Interview on a friend about their morning. See how much more they remember on the third pass than the first.',
+      'Write the five PEACE stages from memory tomorrow.'
+    ],
+    quiz: [
+      { q: 'Average human accuracy at detecting lies?', o: ['About 54%', 'About 75%', 'About 90% for trained police'], a: 0, why: 'Bond & DePaulo, 2006. Experts are barely better.' },
+      { q: 'What is the core idea of Strategic Use of Evidence?', o: ['Show all evidence up front', 'Hold evidence back until their story is on record', 'Use evidence to scare them'], a: 1, why: 'Liars then contradict evidence they did not know about.' },
+      { q: 'Why did England and Wales adopt PEACE?', o: ['It gets more confessions', 'To reduce false confessions and gather better information', 'It is shorter'], a: 1, why: 'Confrontational methods produced false confessions.' }
+    ],
+    refs: [
+      { t: 'Bond & DePaulo (2006), Accuracy of deception judgments', u: 'https://doi.org/10.1207/s15327957pspr1003_2', k: 'Paper', why: 'The 54% meta-analysis.' },
+      { t: 'Aldert Vrij, Detecting Lies and Deceit', u: 'https://openlibrary.org/search?q=Detecting+Lies+and+Deceit+Vrij', k: 'Book', why: 'The standard academic book on lie detection, and why most methods fail.' },
+      { t: 'Fisher & Geiselman, Memory-Enhancing Techniques for Investigative Interviewing', u: 'https://openlibrary.org/search?q=Memory-Enhancing+Techniques+for+Investigative+Interviewing', k: 'Book', why: 'The Cognitive Interview from its creators.' },
+      { t: 'Kassin et al. (2010), Police-induced confessions', u: 'https://doi.org/10.1007/s10979-009-9188-6', k: 'Paper', why: 'Scientific review of how false confessions happen.' },
+      { t: 'Kassin & Kiechel (1996), The social psychology of false confessions', u: 'https://doi.org/10.1111/j.1467-9280.1996.tb00344.x', k: 'Paper', why: 'The lab study with false evidence.' },
+      { t: 'Innocence Project', u: 'https://innocenceproject.org', k: 'Site', why: 'Case data on wrongful convictions and false confessions.' }
+    ],
+    jane: []
+  },
+
+  /* ---------------------------------------------------------------- 7 */
+  {
+    id: 'influence', part: 'IV', title: 'Influence & persuasion', minutes: 50, verdict: 'real',
+    lede: 'Influence is the best-researched area of this course. The levers are few, and they work on everyone.',
+    lesson: [
+      { h: 'Cialdini\'s seven principles', list: [
+        '<b>Reciprocity:</b> we feel we owe people who gave us something first. Free samples, a favour, a small gift.',
+        '<b>Commitment and consistency:</b> once we say or do something, we act to stay consistent with it. Small yeses lead to bigger ones.',
+        '<b>Social proof:</b> when unsure, we copy what people like us are doing. "Most guests reuse their towels."',
+        '<b>Authority:</b> titles, uniforms and confidence make people defer.',
+        '<b>Liking:</b> we say yes to people we like: similar, complimentary, familiar.',
+        '<b>Scarcity:</b> limited time or quantity makes things feel more valuable.',
+        '<b>Unity:</b> shared identity (family, team, tribe) is the strongest "we".'
+      ]},
+      { h: 'Sequencing requests', list: [
+        '<b>Foot in the door:</b> a small request first makes a bigger one more likely. In a 1966 study, people who had agreed to put a small sign in their window were far more willing to allow a huge one in their yard later.',
+        '<b>Door in the face:</b> ask for something big, get refused, then ask for what you wanted. The second ask looks like a concession, and people reciprocate.',
+        '<b>Anchoring:</b> the first number named pulls negotiations toward it.',
+        '<b>Framing:</b> "90% survival" and "10% mortality" are the same fact, but people choose differently.'
+      ]},
+      { h: 'Tactical empathy (from hostage negotiation)', p: [
+        'Chris Voss, a former FBI hostage negotiator, teaches tools that sound simple and work surprisingly well:'
+      ], list: [
+        '<b>Mirroring:</b> repeat the last one to three words someone said, as a question. They will explain more.',
+        '<b>Labelling:</b> name the emotion. "It sounds like you feel ignored." People calm down when they feel understood.',
+        '<b>Calibrated questions:</b> "How am I supposed to do that?" or "What would make this work for you?" make the other side solve your problem.',
+        '<b>Strategic silence:</b> after a question, stop talking. People fill silence, often with what you wanted to know.'
+      ]},
+      { h: 'Where influence becomes manipulation', p: [
+        'A useful test: <b>would they still agree if they knew exactly what you were doing and why?</b> Mirroring to understand someone passes. A fake countdown timer does not. The same tools serve both. The ethics are in the intent and the honesty.'
+      ]}
+    ],
+    exercises: [
+      'Influence log: for seven days, write down every lever used on you (ads, apps, shops, people) and name the principle.',
+      'Mirror once a day in a real conversation. Notice how much more the other person says.',
+      'Write one request two ways: once with a loss frame, once with a gain frame. Which would you say yes to?',
+      'Run Drill 5 (name the lever) until you score 6/6.'
+    ],
+    quiz: [
+      { q: '"Only 3 rooms left at this price!" uses which principle?', o: ['Reciprocity', 'Scarcity', 'Authority'], a: 1, why: 'Limited quantity makes it feel more valuable.' },
+      { q: 'What is mirroring, in Voss\'s sense?', o: ['Copying body posture', 'Repeating their last few words as a question', 'Agreeing with everything'], a: 1, why: 'It invites them to elaborate.' },
+      { q: 'The ethics test for influence?', o: ['Did it work?', 'Would they still agree if they knew what you were doing?', 'Was it legal?'], a: 1, why: 'Honest influence survives being explained.' }
+    ],
+    refs: [
+      { t: 'Robert Cialdini, Influence (new and expanded edition)', u: 'https://openlibrary.org/search?q=Influence+Cialdini', k: 'Book', why: 'The foundational book on persuasion, now with the unity principle.' },
+      { t: 'Chris Voss, Never Split the Difference', u: 'https://openlibrary.org/search?q=Never+Split+the+Difference', k: 'Book', why: 'Negotiation and tactical empathy from an FBI hostage negotiator.' },
+      { t: 'Freedman & Fraser (1966), Compliance without pressure', u: 'https://doi.org/10.1037/h0023552', k: 'Paper', why: 'The foot-in-the-door study.' },
+      { t: 'Tversky & Kahneman (1981), The framing of decisions', u: 'https://doi.org/10.1126/science.7455683', k: 'Paper', why: 'Same facts, different frames, different choices.' }
+    ],
+    jane: []
+  },
+
+  /* ---------------------------------------------------------------- 8 */
+  {
+    id: 'hypnosis', part: 'IV', title: 'Suggestion & hypnosis', minutes: 40, verdict: 'mixed',
+    lede: 'Hypnosis is real, smaller than TV makes it, and dangerous for memory. Suggestion is everywhere, trance or not.',
+    lesson: [
+      { h: 'What hypnosis is', p: [
+        'Hypnosis is an induction (focusing attention, relaxing, narrowing awareness) followed by suggestions ("your arm is getting lighter"). People respond very differently. Standard scales such as the Stanford Hypnotic Susceptibility Scale show that a minority, around 10 to 15%, are highly hypnotisable, most are moderately so, and some barely respond at all.',
+        'It is not sleep, and it is not mind control. Researchers still argue about whether it is a special brain state or ordinary attention and expectation working very hard. Irving Kirsch and Steven Jay Lynn reviewed that debate in 1995.'
+      ]},
+      { h: 'What it is good for', p: [
+        'Clinical hypnosis has decent evidence for reducing pain and anxiety around medical procedures, and for irritable bowel syndrome. It works best as an add-on to other treatment.'
+      ]},
+      { h: 'Why hypnosis is bad for memory', p: [
+        'Hypnotised witnesses produce more "memories", but the extra details include more errors, and the witness becomes more confident in all of it. In a 1983 study in <i>Science</i>, Jean-Roch Laurence and Campbell Perry suggested to hypnotised people that they had heard loud noises one night. Many later reported the noises as real memories, even after being told the suggestion came from the hypnotist. Many US courts limit testimony from hypnotised witnesses for this reason.'
+      ]},
+      { h: 'Stage hypnosis', list: [
+        '<b>Selection:</b> the hypnotist runs quick suggestibility tests on the audience and picks the most responsive, eager volunteers.',
+        '<b>Social pressure:</b> on stage, with an audience watching, going along is easier than refusing.',
+        '<b>Permission:</b> "hypnosis" gives people an excuse to act silly.',
+        '<b>Some real response:</b> highly hypnotisable people really do experience the suggestions as happening on their own.'
+      ]},
+      { h: 'The ideomotor effect: try it now', p: [
+        'Tie a ring or key to a 20 cm thread. Hold it still over a table and think "swing left and right". Within seconds, for most people, it swings, with no conscious movement. This is the <b>ideomotor effect</b>: thinking of a movement makes tiny muscle movements happen. It explains Ouija boards, dowsing rods and pendulum "answers". It is also how some mentalists "read minds" by holding a person\'s wrist (muscle reading).'
+      ]},
+      { h: 'Suggestion without trance', p: [
+        'Expectation changes experience. Placebos ease pain. A wine described as expensive tastes better. A calm, slow, specific voice settles people. This is the part of Jane\'s hypnosis you can actually use: pacing, word choice and confidence change how people feel.'
+      ]}
+    ],
+    exercises: [
+      'Make a Chevreul pendulum and try it on three friends. Then try it blindfolded, where it often stops working.',
+      'Read a progressive muscle relaxation script aloud to a friend, slowly. Ask how they feel after.',
+      'Watch a stage hypnosis show online and note every step where volunteers are selected or filtered.'
+    ],
+    quiz: [
+      { q: 'Does hypnosis improve the accuracy of witness memory?', o: ['Yes, a lot', 'No. It adds errors and confidence', 'Only for highly hypnotisable people'], a: 1, why: 'More details, more mistakes, more confidence.' },
+      { q: 'What explains a pendulum "answering" questions?', o: ['The ideomotor effect', 'Magnetism', 'Hypnotic trance'], a: 0, why: 'Tiny unconscious muscle movements.' },
+      { q: 'How do stage hypnotists pick volunteers?', o: ['At random', 'Suggestibility tests on the audience', 'By ticket number'], a: 1, why: 'They select the most responsive people.' }
+    ],
+    refs: [
+      { t: 'Kirsch & Lynn (1995), The altered state of hypnosis', u: 'https://doi.org/10.1037/0003-066X.50.10.846', k: 'Paper', why: 'Review of what hypnosis is and is not.' },
+      { t: 'Laurence & Perry (1983), Hypnotically created memory', u: 'https://doi.org/10.1126/science.6635669', k: 'Paper', why: 'How suggestion under hypnosis creates false memories.' },
+      { t: 'Lynn & Kirsch, Essentials of Clinical Hypnosis', u: 'https://openlibrary.org/search?q=Essentials+of+Clinical+Hypnosis', k: 'Book', why: 'Evidence-based guide to clinical uses.' },
+      { t: 'Derren Brown, Tricks of the Mind', u: 'https://openlibrary.org/search?q=Tricks+of+the+Mind+Derren+Brown', k: 'Book', why: 'A frank chapter on what hypnosis really is, from a performer.' }
+    ],
+    jane: []
+  },
+
+  /* ---------------------------------------------------------------- 9 */
+  {
+    id: 'misdirection', part: 'IV', title: 'Misdirection & magic', minutes: 60, verdict: 'real',
+    lede: 'Magicians are applied attention scientists. Learn a few tricks and you will understand attention better than any textbook can teach.',
+    lesson: [
+      { h: 'Magic is attention management', p: [
+        'Neuroscientists Stephen Macknik and Susana Martinez-Conde spent years studying magicians and found they exploit the same attention limits from Module 1. Gustav Kuhn, a psychologist and magician, showed with eye-tracking that people can look straight at a dropped cigarette and still not see it fall when attention is pulled elsewhere.'
+      ]},
+      { h: 'Three kinds of misdirection', list: [
+        '<b>Physical:</b> a big motion covers a small one. The eye follows the hand that moves, the face that looks, the object that is new.',
+        '<b>Time:</b> put a gap between the method and the effect. The secret move happens early, the "magic" happens much later, and the audience never connects them.',
+        '<b>Psychological:</b> people assume. If the hand looks like it holds a coin, the audience believes it does. If you do the same move twice, they stop watching the second time.'
+      ]},
+      { h: 'Forcing a choice', p: [
+        'A <b>force</b> makes someone "freely" choose what you planned. The simplest is the <b>magician\'s choice</b> (equivoque): put three objects on the table. Ask them to point to two. If your target is in their pair, remove the other one; if not, remove the pair. Either way, the target remains, and the wording makes it feel like their choice. Mentalists use the same idea in conversation.'
+      ]},
+      { h: 'Your first sleight: the French drop', list: [
+        'Hold a coin flat between your left thumb and fingertips, palm up, with the coin visible.',
+        'Your right hand comes over as if to grab it: right fingers cover the coin from above, right thumb goes underneath.',
+        'As the right hand closes, let the coin drop silently into your left palm. Keep the left hand relaxed and natural.',
+        'Move the closed right hand away and <b>watch it</b>. The audience looks where you look. Let the left hand drop casually to your side.',
+        'Open the right hand slowly. It is empty. Practise in a mirror, then on video, then on one person.'
+      ]},
+      { h: 'Learning magic', list: [
+        '<b>Practise in stages:</b> mirror, then video, then one friend, then a group.',
+        '<b>Don\'t repeat a trick</b> for the same audience. The second time they know what to watch.',
+        '<b>Rehearse the patter,</b> not just the moves. The words direct attention as much as the hands do.',
+        '<b>Start with self-working tricks</b> (no sleight of hand), then add one sleight at a time.'
+      ]}
+    ],
+    exercises: [
+      'Learn the French drop. Do 50 repetitions a day for a week.',
+      'Perform the magician\'s choice with three objects on two friends.',
+      'Watch a close-up magic video three times. First for fun, second watching the hands, third noting where the magician looks.',
+      'Use a small time misdirection: hide a coin in a friend\'s jacket pocket early in the evening and "make it appear" there an hour later.'
+    ],
+    quiz: [
+      { q: 'What is time misdirection?', o: ['Doing it quickly', 'Separating the secret move from the effect', 'Distracting with a watch'], a: 1, why: 'The longer the gap, the less the audience connects them.' },
+      { q: 'In the French drop, where should you look?', o: ['At the hand holding the coin', 'At the hand that seems to take it', 'At the audience'], a: 1, why: 'The audience follows your gaze.' },
+      { q: 'What is the magician\'s choice?', o: ['A technique that makes a planned outcome feel freely chosen', 'Letting the audience pick the trick', 'A card shuffle'], a: 0, why: 'Equivoque: interpret their choice to reach your target.' }
+    ],
+    refs: [
+      { t: 'Macknik & Martinez-Conde, Sleights of Mind', u: 'https://openlibrary.org/search?q=Sleights+of+Mind', k: 'Book', why: 'Neuroscience of magic, written with working magicians.' },
+      { t: 'Gustav Kuhn, Experiencing the Impossible', u: 'https://openlibrary.org/search?q=Experiencing+the+Impossible+Kuhn', k: 'Book', why: 'The psychology of magic from a researcher who performs.' },
+      { t: 'Mark Wilson, Complete Course in Magic', u: 'https://openlibrary.org/search?q=Mark+Wilson+Complete+Course+in+Magic', k: 'Book', why: 'The best all-round beginner course.' },
+      { t: 'Hugard & Braué, The Royal Road to Card Magic', u: 'https://openlibrary.org/search?q=Royal+Road+to+Card+Magic', k: 'Book', why: 'The classic card magic course.' },
+      { t: 'J.B. Bobo, Modern Coin Magic', u: 'https://openlibrary.org/search?q=Modern+Coin+Magic+Bobo', k: 'Book', why: 'The standard reference for coin sleights.' },
+      { t: 'Darwin Ortiz, Strong Magic', u: 'https://openlibrary.org/search?q=Strong+Magic+Darwin+Ortiz', k: 'Book', why: 'How to make tricks feel impossible: presentation theory.' }
+    ],
+    jane: []
+  },
+
+  /* ---------------------------------------------------------------- 10 */
+  {
+    id: 'con', part: 'V', title: 'Anatomy of a con', minutes: 45, verdict: 'real',
+    lede: 'Jane grew up in a carnival. Cons follow a script that has barely changed in a century, and today it runs on phones and crypto.',
+    lesson: [
+      { h: 'The stages of a confidence game', p: [
+        'The linguist David Maurer interviewed con artists in the 1930s and wrote down how the "big con" worked. Maria Konnikova updated the stages in <i>The Confidence Game</i>:'
+      ], list: [
+        '<b>The put-up:</b> pick the mark. Someone with money, a need, a weakness or a want.',
+        '<b>The play:</b> build rapport and trust. Shared interests, flattery, time.',
+        '<b>The rope:</b> introduce the opportunity, framed around what the mark wants.',
+        '<b>The tale:</b> the story of why this works and why the mark is special.',
+        '<b>The convincer:</b> a small, real win. The mark gets paid out once.',
+        '<b>The breakdown:</b> a setback. Things go wrong.',
+        '<b>The send:</b> the mark puts in more to recover. Sunk cost does the rest.',
+        '<b>The touch:</b> the big take.',
+        '<b>The blow-off and the fix:</b> the mark is sent away, often too embarrassed to report it.'
+      ]},
+      { h: 'The modern version: pig butchering', p: [
+        'A common scam right now follows Maurer\'s script exactly. A friendly stranger messages by "mistake" or on a dating app (the play). Weeks later they mention their uncle\'s crypto trading platform (the rope). You invest a little and can withdraw a profit (the convincer). You invest more, the balance climbs, then a "tax" or "fee" is needed before you can withdraw (the send). Then the platform disappears. The FBI\'s Internet Crime Complaint Center reports billions of dollars in losses to investment fraud every year.'
+      ]},
+      { h: 'Red flags', list: [
+        '<b>Urgency:</b> act now, offer ends today.',
+        '<b>Secrecy:</b> don\'t tell your bank, family or anyone.',
+        '<b>Early wins</b> that come too easily.',
+        '<b>Isolation</b> from people who could advise you.',
+        '<b>A story about why you are special</b> or lucky to be included.',
+        '<b>Pressure to recover losses</b> by putting in more.'
+      ]},
+      { h: 'Why smart people fall for it', p: [
+        'Cons do not work on stupidity. They work on hope, loneliness, greed, fear and trust, which everyone has. Konnikova found that people who believe they are too smart to be conned are often easier to con. The best defence is a rule you decide in advance, like "I never send money to someone I have not met in person."'
+      ]}
+    ],
+    exercises: [
+      'Find a recent scam news story. Map each part to the stages above.',
+      'Write your personal anti-con rules: three lines you never cross, decided now while you are calm.',
+      'Tell one older relative about the pig-butchering script.'
+    ],
+    quiz: [
+      { q: 'What is "the convincer"?', o: ['A threat', 'A small real payout that builds trust', 'A fake ID'], a: 1, why: 'A small win that makes the big ask believable.' },
+      { q: 'What is the best defence against cons?', o: ['Being smart', 'Rules decided in advance', 'Trusting your gut'], a: 1, why: 'Pre-committed rules hold even when emotion is high.' },
+      { q: 'A platform requires a fee before you can withdraw your profits. Which stage is this?', o: ['The send', 'The play', 'The put-up'], a: 0, why: 'They are getting you to put in more to recover what you have.' }
+    ],
+    refs: [
+      { t: 'Maria Konnikova, The Confidence Game', u: 'https://openlibrary.org/search?q=The+Confidence+Game+Konnikova', k: 'Book', why: 'Psychology of cons, stage by stage.' },
+      { t: 'David Maurer, The Big Con', u: 'https://openlibrary.org/search?q=The+Big+Con+Maurer', k: 'Book', why: 'The 1940 classic based on interviews with con men.' },
+      { t: 'FBI Internet Crime Complaint Center (IC3)', u: 'https://www.ic3.gov', k: 'Site', why: 'Annual reports on scam losses, and where to report.' },
+      { t: 'FTC consumer advice: scams', u: 'https://consumer.ftc.gov/features/scam-alerts', k: 'Site', why: 'Current scam alerts.' }
+    ],
+    jane: []
+  },
+
+  /* ---------------------------------------------------------------- 11 */
+  {
+    id: 'skeptic', part: 'V', title: 'Exposing frauds', minutes: 40, verdict: 'real',
+    lede: 'Jane\'s main hobby is humiliating fake psychics. Skeptics have done it for real for over a century, and the methods are simple.',
+    lesson: [
+      { h: 'The skeptic\'s toolkit', p: [
+        'Carl Sagan\'s "baloney detection kit" in <i>The Demon-Haunted World</i> is a good checklist:'
+      ], list: [
+        'Look for independent confirmation of the facts.',
+        'Consider more than one explanation, and test them against each other.',
+        'Ask whether the claim could be proven wrong. If no result could ever disprove it, it is not telling you anything.',
+        'Watch for the classic errors: arguing from authority, small samples, counting hits and ignoring misses.'
+      ]},
+      { h: 'Testing a claim fairly', list: [
+        '<b>Agree on success in advance.</b> What counts as a hit, and how many hits beat chance?',
+        '<b>Blind it.</b> Neither the claimant nor anyone near them can know the answer.',
+        '<b>Remove cues.</b> No faces to read, no fishing, no feedback until the end.',
+        '<b>Repeat it.</b> One lucky result means nothing.'
+      ]},
+      { h: 'The Randi challenge', p: [
+        'From 1964 to 2015, James Randi offered a prize (eventually one million dollars) to anyone who could show a paranormal ability under agreed test conditions. Over a thousand people applied. Nobody passed a preliminary test. Randi also helped Johnny Carson\'s team prepare for Uri Geller\'s 1973 appearance on <i>The Tonight Show</i>. With Geller\'s own props swapped out for Carson\'s, he could not perform.'
+      ]},
+      { h: 'Tricks mentalists use', list: [
+        '<b>Billet peeks:</b> someone writes a question on paper, and the mentalist secretly reads it.',
+        '<b>Stooges and pre-show:</b> information gathered before the performance, sometimes by assistants.',
+        '<b>Muscle reading:</b> following a person\'s tiny movements to find a hidden object (see the ideomotor effect).',
+        '<b>Dual reality:</b> the volunteer and the audience experience different versions of the trick.',
+        '<b>Multiple outs:</b> the performer has several endings prepared and uses whichever fits.'
+      ]},
+      { h: 'Psychic detectives', p: [
+        'Police receive tips from self-described psychics in many high-profile cases. Studies and reviews have found no evidence that psychics provide useful information beyond what any guesser could. Jane\'s view on the show matches the research.'
+      ]}
+    ],
+    exercises: [
+      'Design a fair test for a friend who claims they can always tell which drink is which brand.',
+      'Take one wellness or "manifesting" advert and run it through Sagan\'s kit.',
+      'Learn one mentalism effect (a book test or a billet peek from a beginner book) and notice how convincing it is.'
+    ],
+    quiz: [
+      { q: 'Why does a test need to be agreed in advance?', o: ['To be polite', 'So hits cannot be redefined after the fact', 'It is faster'], a: 1, why: 'Otherwise any result can be called a success.' },
+      { q: 'How many people passed Randi\'s preliminary test?', o: ['None', 'Three', 'About 1%'], a: 0, why: 'Nobody passed in over 50 years.' },
+      { q: 'What makes a claim unfalsifiable?', o: ['It is complicated', 'No possible result could disprove it', 'It comes from an expert'], a: 1, why: 'Then it tells you nothing.' }
+    ],
+    refs: [
+      { t: 'Carl Sagan, The Demon-Haunted World', u: 'https://openlibrary.org/search?q=The+Demon-Haunted+World', k: 'Book', why: 'The baloney detection kit and the case for scientific thinking.' },
+      { t: 'James Randi, Flim-Flam!', u: 'https://openlibrary.org/search?q=Flim-Flam+Randi', k: 'Book', why: 'Investigations of psychics, spoon benders and more.' },
+      { t: 'Skeptical Inquirer', u: 'https://skepticalinquirer.org', k: 'Site', why: 'Investigations of paranormal claims.' },
+      { t: 'Tony Corinda, 13 Steps to Mentalism', u: 'https://openlibrary.org/search?q=13+Steps+to+Mentalism', k: 'Book', why: 'The classic mentalism textbook. Learn the tricks the frauds use.' },
+      { t: 'Banachek, Psychological Subtleties', u: 'https://openlibrary.org/search?q=Psychological+Subtleties+Banachek', k: 'Book', why: 'Psychological tricks of mentalism, from a performer who fooled scientists.' }
+    ],
+    jane: []
+  },
+
+  /* ---------------------------------------------------------------- 12 */
+  {
+    id: 'odds', part: 'VI', title: 'Games & odds', minutes: 45, verdict: 'real',
+    lede: 'Card counting, poker tells and expected value: the numbers behind Jane\'s casino scenes.',
+    lesson: [
+      { h: 'Card counting is real', p: [
+        'In 1962 mathematician Edward Thorp published <i>Beat the Dealer</i>, proving with computer simulations that blackjack could be beaten by tracking which cards had been played. When many high cards (tens and aces) remain in the deck, the player has the edge. The most common method is the <b>Hi-Lo count</b>:'
+      ], list: [
+        'Cards <b>2 to 6</b>: add 1. &nbsp;Cards <b>7 to 9</b>: zero. &nbsp;<b>10s, face cards and aces</b>: subtract 1.',
+        'Keep a running total as cards come out. A full deck counted correctly ends at exactly <b>0</b>.',
+        'Divide the running count by decks remaining to get the true count. Higher means bet more.',
+        'It is legal, but casinos can ask you to leave or ban you, and the edge is small (around 1%). Drill 4 trains the counting part.'
+      ]},
+      { h: 'Poker tells', p: [
+        'Mike Caro\'s classic rule is that players who are acting usually act the opposite of their hand: <b>weak means strong, strong means weak</b>. A player who sighs and shrugs often has a big hand. Zachary Elwood\'s more recent books focus on behaviour that changes with betting, like timing and how chips are placed. Tells exist in poker because players repeat the same situations hundreds of times, which builds a baseline. That is rarely true in an interrogation.'
+      ]},
+      { h: 'Expected value and the gambler\'s fallacy', list: [
+        '<b>Expected value (EV):</b> probability × payoff, summed over outcomes. A bet that wins $100 with 30% chance and loses $50 with 70% chance has an EV of 0.3×100 − 0.7×50 = <b>−$5</b>.',
+        '<b>Gambler\'s fallacy:</b> after five reds, black is not "due". Independent events have no memory.',
+        '<b>Hot hand:</b> in some skill games streaks are partly real, but people see far more streaks than exist.',
+        '<b>Variance:</b> a good decision can lose and a bad one can win. Judge the decision, not just the result.'
+      ]}
+    ],
+    exercises: [
+      'Count down a shuffled deck with Hi-Lo. Goal: finish at 0 in under 60 seconds.',
+      'Calculate the EV of three bets or offers you see this week.',
+      'Watch a televised poker hand and, before the reveal, predict strong or weak from behaviour only. Track your accuracy.'
+    ],
+    quiz: [
+      { q: 'In Hi-Lo, what is the running count after: 5, K, 3, 9, A, 6?', o: ['+1', '0', '+2'], a: 0, why: '+1 −1 +1 0 −1 +1 = +1.' },
+      { q: 'A coin lands heads five times. Next flip?', o: ['Tails is more likely', 'Still 50/50', 'Heads is more likely'], a: 1, why: 'Independent flips have no memory.' },
+      { q: 'EV of: 50% win $40, 50% lose $50?', o: ['−$5', '+$5', '$0'], a: 0, why: '0.5×40 − 0.5×50 = −5.' }
+    ],
+    refs: [
+      { t: 'Edward Thorp, Beat the Dealer', u: 'https://openlibrary.org/search?q=Beat+the+Dealer+Thorp', k: 'Book', why: 'The book that proved blackjack could be beaten.' },
+      { t: 'Mike Caro, Caro\'s Book of Poker Tells', u: 'https://openlibrary.org/search?q=Caro%27s+Book+of+Poker+Tells', k: 'Book', why: 'The classic on reading players.' },
+      { t: 'Zachary Elwood, Reading Poker Tells', u: 'https://openlibrary.org/search?q=Reading+Poker+Tells+Elwood', k: 'Book', why: 'A modern, more careful approach.' },
+      { t: 'Annie Duke, Thinking in Bets', u: 'https://openlibrary.org/search?q=Thinking+in+Bets', k: 'Book', why: 'Deciding under uncertainty, from a former poker pro.' }
+    ],
+    jane: []
+  },
+
+  /* ---------------------------------------------------------------- 13 */
+  {
+    id: 'empathy', part: 'VI', title: 'Empathy & ethics', minutes: 30, verdict: 'real',
+    lede: 'Under the tricks, Jane\'s real skill is understanding what people want and fear. That is also what makes his skills dangerous.',
+    lesson: [
+      { h: 'Two kinds of empathy', p: [
+        'Psychologists separate <b>cognitive empathy</b> (understanding what someone thinks and feels) from <b>emotional empathy</b> (feeling it with them). Con artists can have a lot of the first and little of the second. Jane has plenty of the first, and the show is partly about him slowly recovering the second.',
+        'Cognitive empathy is trainable: ask what someone wants, what they fear, and what they would need to believe to act the way they do. That is "reading people" in its most useful form.'
+      ]},
+      { h: 'Listening is the real superpower', list: [
+        '<b>Ask open questions</b> and then actually wait.',
+        '<b>Summarise back:</b> "So what you\'re saying is…" They will correct you, and you will learn more.',
+        '<b>Label emotions</b> (Module 7). Being understood lowers people\'s guard more than any trick.',
+        '<b>Notice what is not said:</b> topics avoided, names skipped.'
+      ]},
+      { h: 'Grief and vulnerability', p: [
+        'Jane\'s story starts with a grief he caused by showing off. The people most hurt by fake psychics are the grieving. If you learn these skills, the people who most need protecting are those who are hurting. Use what you learn to spot when someone is preying on them.'
+      ]},
+      { h: 'Your rules', p: [
+        'Before using any technique from this course on a real person, check:'
+      ], list: [
+        'Would they be fine with it if they knew?',
+        'Does it serve them, or only you?',
+        'Are they in a vulnerable state (grief, fear, loneliness, money trouble)?',
+        'Would you be comfortable if someone did this to a person you love?'
+      ]}
+    ],
+    exercises: [
+      'In your next three conversations, ask one more follow-up question than you normally would.',
+      '"What do they want?" journal: for three people you dealt with today, write what each wanted and what they feared.',
+      'Write your own rules for using these skills. Keep them short.'
+    ],
+    quiz: [
+      { q: 'Cognitive empathy is…', o: ['Feeling what someone feels', 'Understanding what someone thinks and feels', 'Being nice'], a: 1, why: 'Understanding, not necessarily sharing.' },
+      { q: 'Who is most vulnerable to fake psychics?', o: ['Sceptics', 'The grieving and frightened', 'Scientists'], a: 1, why: 'People who want the reading to be true.' }
+    ],
+    refs: [
+      { t: 'Paul Bloom, Against Empathy', u: 'https://openlibrary.org/search?q=Against+Empathy+Bloom', k: 'Book', why: 'Why understanding people beats just feeling with them.' },
+      { t: 'Daniel Goleman, Emotional Intelligence', u: 'https://openlibrary.org/search?q=Emotional+Intelligence+Goleman', k: 'Book', why: 'The popular case for emotional skills.' },
+      { t: 'Chris Voss, Never Split the Difference', u: 'https://openlibrary.org/search?q=Never+Split+the+Difference', k: 'Book', why: 'Tactical empathy in practice.' }
+    ],
+    jane: []
+  },
+
+  /* ---------------------------------------------------------------- 14 */
+  {
+    id: 'capstone', part: 'VI', title: 'Capstone: eight weeks', minutes: 20, verdict: 'real',
+    lede: 'Everything above, as a plan. About 15 minutes a day for eight weeks, with a test at the end.',
+    lesson: [
+      { h: 'The plan', plan: [
+        ['Week 1', 'Attention', 'Kim\'s Game every other day. Drill 3 daily. Two-pass painting description once.'],
+        ['Week 2', 'Memory', 'Build two 20-stop palaces. Drill 2 daily. Learn the major system 0 to 9.'],
+        ['Week 3', 'Memory + inference', 'Major system 00 to 50. Start the calibration journal. Two-explanation rule all week.'],
+        ['Week 4', 'Cold reading', 'Write 20 reading lines. Do one consented reading and reveal. Analyse a TV psychic clip.'],
+        ['Week 5', 'People', 'Baseline three people. Muted TV exercise twice. One Cognitive Interview.'],
+        ['Week 6', 'Influence', 'Influence log all week. Mirror and label daily. Drill 5 until 6/6.'],
+        ['Week 7', 'Magic', 'French drop daily. Magician\'s choice on two people. One time-misdirection stunt.'],
+        ['Week 8', 'Capstone', 'Do the final test below. Review your calibration journal. Write your own rules.']
+      ]},
+      { h: 'The final test', list: [
+        'Memorise a 20-item list in 3 minutes and recall it the next morning.',
+        'Memorise a 10-digit phone number with the major system and a palace.',
+        'Give a five-minute consented cold reading to someone who doesn\'t know the method, then explain it to them.',
+        'Count a full deck with Hi-Lo in under 45 seconds, ending at 0.',
+        'Perform the French drop for someone without them catching it.',
+        'Map a real scam story to the con stages and explain it to a friend.'
+      ]}
+    ],
+    exercises: [
+      'Put the eight-week plan in your calendar.',
+      'Pass at least four of the six final tests.'
+    ],
+    quiz: [],
+    refs: [],
+    jane: []
+  }
+  ],
+
+  // Drill 5: name the lever
+  levers: [
+    { s: 'A street charity worker hands you a flower, then asks for a donation.', a: 'Reciprocity' },
+    { s: 'A hotel card says "75% of guests who stayed in this room reused their towels."', a: 'Social proof' },
+    { s: 'An online shop shows "Only 2 left in stock!"', a: 'Scarcity' },
+    { s: 'A toothpaste ad features someone in a white coat.', a: 'Authority' },
+    { s: 'A salesperson discovers you went to the same university and talks about it for ten minutes.', a: 'Liking' },
+    { s: 'After you sign a small petition, the group asks you to volunteer for a weekend.', a: 'Commitment' },
+    { s: '"As a fellow parent, I know you want what\'s best for your kids too."', a: 'Unity' },
+    { s: 'A flash sale timer counts down from 15 minutes.', a: 'Scarcity' },
+    { s: 'A free trial requires your card, and you said yes to "Just try it."', a: 'Commitment' },
+    { s: 'A restaurant puts a mint with the bill and tips go up.', a: 'Reciprocity' },
+    { s: 'A crowded tip jar, seeded with notes by the staff.', a: 'Social proof' },
+    { s: 'A cold caller says "I\'m calling from your bank\'s fraud department."', a: 'Authority' },
+    { s: 'A friend-of-a-friend greets you warmly and compliments your work before pitching.', a: 'Liking' },
+    { s: 'A brand says "Our community of 2 million members" in every message.', a: 'Unity' }
+  ]
+};
+
+// Jane on screen, per module: [season, text]. Season 0.5 = safe partway through S1; 1 = includes the S1 finale.
+window.JANE = {
+  attention: [
+    [0.5, 'All through season 1 Jane reads the people at a crime scene before he looks at the evidence: hands, clothes, who stands near whom. That is the scan order from this module.'],
+    [5, '"Black Cherry" (S5E9): Jane writes out everyone he has shaken hands with, an attention-plus-memory feat that becomes his suspect list.']
+  ],
+  inference: [
+    [3, '"Strawberries and Cream" (S3E23–24): Jane works out who the mole inside the CBI must be, then runs a con to confirm it.'],
+    [5, '"Red John\'s Rules" (S5E22): years of clues get narrowed to a list of seven suspects.'],
+    [6, '"Fire and Brimstone" (S6E6): with five suspects left, he does not trust his gut. He sets up a check that can rule people out (the three-dot tattoo). That is good reasoning.']
+  ],
+  memory: [
+    [5, '"Red, White and Blue" (S5E17): Jane helps a witness build a memory palace to get back what he saw.'],
+    [5, '"Black Cherry" (S5E9): the handshake list, recalled over years.'],
+    [7, '"Orange Blossom Ice Cream" (S7E3): in Beirut he memorises 81 numbers for a smuggler. With a major system and a palace, this is realistic.']
+  ],
+  coldreading: [
+    [0.5, 'The backstory: his father, Alex Jane, put him in a carnival psychic act as "the boy wonder". As an adult he became a well-paid TV psychic using cold and hot reading.'],
+    [4, '"Fugue in Red" (S4E10): after nearly drowning he loses his memory and slides straight back into his con-man psychic self.'],
+    [4, '"The Crimson Hat" (S4E24): in Las Vegas, he is arrested for giving a fake psychic reading.'],
+    [7, '"Black Market" (S7E4): Jane coaches Lisbon to perform a psychic act on her own. It is a skill you can teach.']
+  ],
+  bodylanguage: [
+    [0.5, 'Season 1\'s interview scenes: Jane drops a fact and watches the reaction. Compare those scenes with the research in this module. The reactions are scripted to be clearer than real ones ever are.']
+  ],
+  lies: [
+    [0.5, '"Redwood" (S1E5): Jane leads a witness with amnesia back through the night of the murder. Rebuilding the context like this is the first step of the Cognitive Interview.'],
+    [4, '"Always Bet on Red" (S4E11): Jane frames a suspect with planted evidence and a forged confession. This is the false-evidence ploy the research links to false confessions.'],
+    [7, '"The Silver Briefcase" (S7E5): he bluffs a suspect with a briefcase that holds only a note.']
+  ],
+  influence: [
+    [0.5, '"Red Tide" (S1E3): a staged trap turns four surfers against each other.'],
+    [3, '"Rhapsody in Red" (S3E22): a false rumour about an affair, spread to draw out a killer.'],
+    [6, '"Green Thumb" (S6E10): Jane uses his list of Blake Association members as leverage over the FBI\'s Dennis Abbott.']
+  ],
+  hypnosis: [
+    [0.5, '"Russet Potatoes" (S1E18): a hypnotist uses suggestion to make people kill, and Jane has to counter him. Research suggests hypnosis is far weaker than this.'],
+    [2, '"Red Badge" (S2E3): Jane hypnotises Lisbon to recover her memory of a night she was framed, and finds she had been drugged.'],
+    [7, '"Byzantium" (S7E11): Jane hypnotises Wylie to recover a memory of his attacker. This is the use of hypnosis research warns most against.']
+  ],
+  misdirection: [
+    [2, '"Red Scare" (S2E5): he shows a "haunted" mansion death was a staged illusion.'],
+    [2, '"Blood Money" (S2E19): he picks a hitman\'s pocket to find his hideout.'],
+    [4, '"Pink Champagne on Ice" (S4E19): working with magician Jack Hellion, Jane lifts a vault key from a manager during a forced casino robbery.']
+  ],
+  con: [
+    [3, '"Cackle-Bladder Blood" (S3E2): the case centres on Jane\'s con-man brother-in-law Danny and the carnival world they both came from.'],
+    [3, '"The Red Mile" (S3E18): Jane shares carny tricks with a dying coroner.'],
+    [5, '"Red Sails in the Sunset" (S5E8): an elaborate prison-break con.'],
+    [6, '"Violets" (S6E16): Jane poses as a rich art thief to lure a gang into a trap.']
+  ],
+  skeptic: [
+    [0.5, '"Seeing Red" (S1E7): Jane sets out to expose the psychic Kristina Frye with a staged séance.'],
+    [2, '"Redline" (S2E13): Jane puts on a fake blindfolded-driving "psychic" show to expose the killer. He fakes powers to prove nobody has them.'],
+    [7, '"Byzantium" (S7E11): a "psychic" leads police to buried bodies. A skeptic asks one question: how did they really know?']
+  ],
+  odds: [
+    [0.5, '"Red Handed" (S1E6): Jane wins big at a casino\'s card tables to lure out a suspect. Some episode listings say he counts cards.'],
+    [2, '"18-5-4" (S2E21): he beats a suspect at blindfold chess.'],
+    [4, '"Scarlet Ribbons" (S4E1): he wins his bail money in an inmates\' poker game.'],
+    [7, '"Little Yellow House" (S7E7): Lisbon bluffs as a psychic during a monitored poker game.']
+  ],
+  empathy: [
+    [0.5, 'The backstory: Jane mocked a serial killer on TV, and his wife Angela and daughter Charlotte paid for it. Everything he does at the CBI starts from that guilt.'],
+    [5, '"Devil\'s Cherry" (S5E2): poisoned with belladonna, he hallucinates a conversation with Charlotte.'],
+    [6, '"Red John" (S6E8): he gets his revenge. The rest of the series is about whether he can live afterwards.'],
+    [7, '"Brown Shag Carpet" (S7E12): to bait a killer he poses as a psychic on air again, the same move that cost him his family.']
+  ]
+};
+
+// Season casebook. Arcs and skills are gated by season.
+window.SEASONS = [
+  { n: 1, aired: 'Sep 2008 – May 2009', eps: 23,
+    arc: 'Jane consults for the California Bureau of Investigation (CBI) in Sacramento, alongside Teresa Lisbon, Kimball Cho, Wayne Rigsby and Grace Van Pelt, while hunting the serial killer Red John. In "Red John\'s Friends" (S1E11) he quits to chase a lead, and the team risks suspension to back him. In the finale, "Red John\'s Footsteps" (S1E23), Sheriff Ted Hardy turns out to be a Red John accomplice. Jane shoots him to save Lisbon, and Hardy dies without giving up anything.',
+    safeArc: 'Jane consults for the CBI in Sacramento with Lisbon, Cho, Rigsby and Van Pelt, solving murders with tricks from his fake-psychic days while hunting the serial killer who murdered his family.',
+    skills: ['Staged traps (Red Tide, S1E3)', 'Exposing a psychic (Seeing Red, S1E7)', 'Casino winnings (Red Handed, S1E6)', 'Hypnosis as a weapon (Russet Potatoes, S1E18)'],
+    lesson: 'Observation and staged traps. Jane mostly watches and provokes.' },
+  { n: 2, aired: 'Sep 2009 – May 2010', eps: 23,
+    arc: 'Agent Sam Bosco takes over the Red John case and is murdered with his team ("His Red Right Hand", S2E8). Madeleine Hightower becomes boss and makes Rigsby and Van Pelt choose between their relationship and their jobs. The Visualize cult and its leader Bret Stiles appear. Psychic Kristina Frye returns and challenges Red John on TV, and he abducts her. In the finale he saves a captive Jane from a copycat while reciting William Blake\'s "The Tyger".',
+    skills: ['Hypnosis (Red Badge, S2E3)', 'Faking powers (Redline, S2E13)', 'Pickpocketing (Blood Money, S2E19)', 'Blindfold chess (18-5-4, S2E21)'],
+    lesson: 'Misdirection and sleight of hand. The tricks get more physical.' },
+  { n: 3, aired: 'Sep 2010 – May 2011', eps: 24,
+    arc: 'Kristina is found alive but catatonic. It becomes clear Red John has a mole inside the CBI, and he frames Hightower. In the two-part finale, "Strawberries and Cream", Jane cons the mole into the open, then meets a man claiming to be Red John (Timothy Carter) and shoots him dead in a crowded food court.',
+    skills: ['Carnival cons (Cackle-Bladder Blood, S3E2)', 'Carny tricks (The Red Mile, S3E18)', 'Rumour as a trap (Rhapsody in Red, S3E22)', 'Flushing out a mole (S3E24)'],
+    lesson: 'The con, and its cost. Jane\'s obsession starts to cross lines.' },
+  { n: 4, aired: 'Sep 2011 – May 2012', eps: 24,
+    arc: 'Jane is tried for killing Carter and acquitted, then tells Lisbon privately that Carter was not Red John. Luther Wainwright becomes boss. Jane appears to fall apart, burns his files, gets fired and drifts to Las Vegas, where Lorelei Martins brings him an offer from Red John. The breakdown was an act to draw Red John in. The season ends with Lorelei arrested and Wainwright dead.',
+    skills: ['Prison poker (Scarlet Ribbons, S4E1)', 'Memory loss, con instincts intact (Fugue in Red, S4E10)', 'False-evidence bluff (Always Bet on Red, S4E11)', 'Magic heist (Pink Champagne on Ice, S4E19)'],
+    lesson: 'The long con. A season-length act aimed at one person.' },
+  { n: 5, aired: 'Sep 2012 – May 2013', eps: 22,
+    arc: 'Jane breaks Lorelei out of prison with Bret Stiles\'s help to follow her to Red John. She goes rogue and Red John kills her. Homeland Security agent Bob Kirkland joins the hunt with his own agenda. Red John\'s first killing is traced to a Visualize farm. In the finale, Red John reads out Jane\'s secret list of seven suspects.',
+    skills: ['Memory palace (Red, White and Blue, S5E17)', 'Handshake recall (Black Cherry, S5E9)', 'Prison-break con (Red Sails in the Sunset, S5E8)'],
+    lesson: 'Memory and inference. Narrowing a lifetime of clues to seven names.' },
+  { n: 6, aired: 'Sep 2013 – May 2014', eps: 22,
+    arc: 'The suspects die one by one, and Red John\'s network, the Blake Association, is exposed inside law enforcement. The FBI shuts down the CBI. In "Red John" (S6E8), Red John is revealed as Sheriff Thomas McAllister, and Jane kills him. Two years later Jane leaves Venezuela to consult for the FBI in Austin under Dennis Abbott, with Lisbon and Kim Fischer. The season ends with Jane telling Lisbon he loves her.',
+    skills: ['A test, not a hunch (Fire and Brimstone, S6E6)', 'Leverage (Green Thumb, S6E10)', 'Posing as an art thief (Violets, S6E16)', 'Staged arrest (Il Tavolo Bianco, S6E20)'],
+    lesson: 'After revenge. The same skills, aimed at a different life.' },
+  { n: 7, aired: 'Nov 2014 – Feb 2015', eps: 13,
+    arc: 'Jane and Lisbon are together, quietly. Michelle Vega and Jason Wylie join the FBI team, Abbott leaves and Cho takes over, and Vega is killed. In the finale, a serial killer called Lazarus abducts Jane, who escapes. In "White Orchids" (S7E13) Jane and Lisbon marry, Lazarus is caught at the wedding, and Lisbon reveals she is pregnant.',
+    skills: ['81 numbers memorised (Orange Blossom Ice Cream, S7E3)', 'Teaching Lisbon a psychic act (Black Market, S7E4)', 'Briefcase bluff (The Silver Briefcase, S7E5)', 'Hypnosis for memory (Byzantium, S7E11)'],
+    lesson: 'The teacher. Jane passes the tricks on.' }
+];
+
+</script>
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const C = window.COURSE, JANE = window.JANE || {}, SEASONS = window.SEASONS || [];
+  const VERD = { real: ['Real', 'v-real', 'd-real'], mixed: ['Mixed', 'v-mixed', 'd-mixed'], tv: ['Mostly TV', 'v-tv', 'd-tv'] };
+  const pad = n => String(n).padStart(2, '0');
+
+  // ---------- Saved state (per viewer) ----------
+  let state = { watched: 0.5, done: {}, ex: {} };
+  try { const s = JSON.parse(localStorage.getItem('jane-method') || 'null'); if (s) state = Object.assign(state, s); } catch (e) {}
+  const save = () => { try { localStorage.setItem('jane-method', JSON.stringify(state)); } catch (e) {} };
+  const revealed = new Set();
+
+  const seasonTag = s => s === 0.5 ? 'S1' : 'S' + s;
+  const watchedName = v => v === 0.5 ? 'part of season 1' : v === 7 ? 'all seven seasons' : 'season ' + v;
+
+  // ---------- Course map + TOC ----------
+  function renderMap(){
+    $('#parts').innerHTML = C.parts.map(p => {
+      const ms = C.modules.map((m, i) => ({ m, i })).filter(x => x.m.part === p.id);
+      return `<div class="part"><h3><span>${p.id}</span>${p.name}</h3><p>${p.blurb}</p><ol>${ms.map(({ m, i }) =>
+        `<li><a href="#m-${m.id}"><span><span class="n">${pad(i + 1)}</span>${m.title}</span><span>${state.done[m.id] ? '<span class="done-mark">done</span>' : `<i class="dot ${VERD[m.verdict][2]}" title="${VERD[m.verdict][0]}"></i>`}</span></a></li>`).join('')}</ol></div>`;
+    }).join('');
+    $('#toc').innerHTML = C.parts.map(p => `<span class="label">${p.id} · ${p.name}</span>` +
+      C.modules.map((m, i) => m.part === p.id ? `<a href="#m-${m.id}" data-id="${m.id}" class="${state.done[m.id] ? 'done' : ''}">${pad(i + 1)} ${m.title}</a>` : '').join('')).join('');
+    const n = Object.values(state.done).filter(Boolean).length;
+    $('#prog-txt').textContent = `${n}/${C.modules.length}`;
+    $('#prog-bar').style.width = (n / C.modules.length * 100) + '%';
+  }
+
+  // ---------- Modules ----------
+  function janeList(id){
+    const items = JANE[id] || [];
+    if (!items.length) return '';
+    return `<div class="box screen"><h5>Jane on screen</h5><ul>${items.map(([s, t], k) => {
+      const key = id + k;
+      if (s > state.watched && !revealed.has(key)) return `<li class="gated"><span class="s">${seasonTag(s)}</span><span>Hidden: from ${s === 1 ? 'the season 1 finale' : 'season ' + s}.<button data-reveal="${key}">Show anyway</button></span></li>`;
+      return `<li><span class="s">${seasonTag(s)}</span><span>${t}</span></li>`;
+    }).join('')}</ul></div>`;
+  }
+  function lessonHTML(m){
+    return m.lesson.map(b => {
+      let h = `<div><h4>${b.h}</h4>`;
+      (b.p || []).forEach(p => h += `<p>${p}</p>`);
+      if (b.list) h += `<ul>${b.list.map(l => `<li>${l}</li>`).join('')}</ul>`;
+      if (b.plan) h += `<div class="plan-wrap"><table class="plan"><tbody>${b.plan.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      if (b.widget === 'major') h += `<div class="major"><label class="sub" for="major-in" style="margin:0">Try a number:</label><input type="text" id="major-in" inputmode="numeric" value="3274" maxlength="12"><output id="major-out"></output></div>`;
+      return h + '</div>';
+    }).join('');
+  }
+  function renderModules(){
+    $('#mods').innerHTML = C.modules.map((m, i) => {
+      const v = VERD[m.verdict];
+      const part = C.parts.find(p => p.id === m.part);
+      const ex = m.exercises.map((e, k) => { const on = state.ex[m.id + k]; return `<li><label class="${on ? 'checked' : ''}"><input type="checkbox" id="ex-${m.id}-${k}" data-ex="${m.id + k}" ${on ? 'checked' : ''}><span>${e}</span></label></li>`; }).join('');
+      const quiz = m.quiz.length ? `<div class="box quiz screen"><h5>Check yourself</h5>${m.quiz.map((q, k) => `<div class="q" data-a="${q.a}"><p>${q.q}</p><div class="chips">${q.o.map((o, j) => `<button class="chip" data-j="${j}">${o}</button>`).join('')}</div><p class="why" hidden>${q.why}</p></div>`).join('')}</div>` : '';
+      const refs = m.refs.length ? `<div class="box refs"><h5>Go deeper</h5><ul>${m.refs.map(r => `<li><span class="kind">${r.k}</span><div><a href="${r.u}" target="_blank" rel="noopener">${r.t}</a><span class="why">${r.why}</span></div></li>`).join('')}</ul></div>` : '';
+      return `<article class="mod" id="m-${m.id}">
+        <header><div><p class="label">Module ${pad(i + 1)} · Part ${m.part} · ${part.name}</p><h3>${m.title}</h3><p class="lede">${m.lede}</p></div>
+          <div class="meta"><span class="verdict ${v[1]}">${v[0]}</span><span class="label">~${m.minutes} min</span></div></header>
+        <div class="inner">
+          <div class="lesson">${lessonHTML(m)}</div>
+          <div class="jane-slot" data-id="${m.id}">${janeList(m.id)}</div>
+          <div class="grid2"><div class="box ex"><h5>Try it</h5><ul>${ex}</ul></div>${quiz}</div>
+          ${refs}
+          <div class="modfoot"><span class="label">${i + 1 < C.modules.length ? 'Next: ' + C.modules[i + 1].title : 'End of the course'}</span>
+            <button class="btn small ${state.done[m.id] ? 'done' : ''}" data-done="${m.id}">${state.done[m.id] ? 'Completed ✓' : 'Mark complete'}</button></div>
+        </div></article>`;
+    }).join('');
+    majorUpdate();
+  }
+  function refreshJane(){ document.querySelectorAll('.jane-slot').forEach(el => el.innerHTML = janeList(el.dataset.id)); }
+
+  // Major system converter
+  const MAJOR = { '0': 's', '1': 't', '2': 'n', '3': 'm', '4': 'r', '5': 'l', '6': 'sh', '7': 'k', '8': 'f', '9': 'p' };
+  const MAJOR_WORDS = { '00':'sauce','01':'suit','02':'sun','03':'sum','04':'sore','05':'sail','06':'sash','07':'sock','08':'safe','09':'soap','10':'toes','11':'tot','12':'tin','13':'tomb','14':'tire','15':'towel','16':'dish','17':'dog','18':'dove','19':'tub','20':'nose','21':'net','22':'nun','23':'gnome','24':'Nero','25':'nail','26':'notch','27':'neck','28':'knife','29':'knob','30':'mouse','31':'mat','32':'moon','33':'mummy','34':'mower','35':'mule','36':'match','37':'mug','38':'movie','39':'map','40':'rose','41':'rat','42':'rain','43':'ram','44':'roar','45':'roll','46':'roach','47':'rock','48':'roof','49':'rope','50':'lace','51':'lid','52':'lion','53':'lime','54':'lure','55':'lily','56':'leash','57':'log','58':'leaf','59':'lip','60':'cheese','61':'sheet','62':'chain','63':'jam','64':'cherry','65':'jail','66':'judge','67':'chalk','68':'chef','69':'ship','70':'case','71':'cat','72':'coin','73':'comb','74':'car','75':'coal','76':'cage','77':'cake','78':'cave','79':'cap','80':'face','81':'foot','82':'fan','83':'foam','84':'fire','85':'file','86':'fish','87':'fog','88':'fife','89':'fob','90':'bus','91':'bat','92':'pen','93':'bomb','94':'bear','95':'bell','96':'beach','97':'book','98':'puff','99':'pipe' };
+  function majorUpdate(){
+    const inp = $('#major-in'), out = $('#major-out'); if (!inp) return;
+    const d = inp.value.replace(/\D/g, '');
+    if (!d) { out.textContent = ''; return; }
+    const sounds = d.split('').map(x => MAJOR[x]).join('-');
+    const words = (d.match(/\d{1,2}/g) || []).map(p => p.length === 2 ? MAJOR_WORDS[p] : ({'0':'sea','1':'tea','2':'Noah','3':'ma','4':'ray','5':'law','6':'shoe','7':'key','8':'ivy','9':'bee'})[p]);
+    out.textContent = `${sounds}  →  ${words.join(' · ')}`;
+  }
+
+  // Delegated module interactions
+  document.addEventListener('click', e => {
+    const rv = e.target.closest('[data-reveal]');
+    if (rv) { revealed.add(rv.dataset.reveal); refreshJane(); return; }
+    const dn = e.target.closest('[data-done]');
+    if (dn) { const id = dn.dataset.done; state.done[id] = !state.done[id]; save(); dn.classList.toggle('done', !!state.done[id]); dn.textContent = state.done[id] ? 'Completed ✓' : 'Mark complete'; renderMap(); markToc(); return; }
+    const qc = e.target.closest('.q .chip');
+    if (qc) {
+      const q = qc.closest('.q'); if (q.dataset.done) return; q.dataset.done = 1;
+      const a = q.dataset.a;
+      q.querySelectorAll('.chip').forEach(c => { if (c.dataset.j === a) c.classList.add('right'); });
+      if (qc.dataset.j !== a) qc.classList.add('wrong');
+      q.querySelector('.why').hidden = false;
+    }
+  });
+  document.addEventListener('change', e => {
+    const cb = e.target.closest('[data-ex]');
+    if (cb) { state.ex[cb.dataset.ex] = cb.checked; save(); cb.parentElement.classList.toggle('checked', cb.checked); }
+  });
+  document.addEventListener('input', e => { if (e.target.id === 'major-in') majorUpdate(); });
+
+  // TOC highlighting
+  let tocLinks = [];
+  function markToc(){
+    tocLinks = [...document.querySelectorAll('#toc a')];
+  }
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { const id = en.target.id.slice(2); tocLinks.forEach(a => a.classList.toggle('on', a.dataset.id === id)); } });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    setTimeout(() => document.querySelectorAll('.mod').forEach(m => io.observe(m)), 0);
+  }
+
+  // ---------- Seasons ----------
+  function renderSeasons(){
+    $('#watched-label').textContent = watchedName(state.watched);
+    $('#seasons').innerHTML = SEASONS.map(s => {
+      const open = s.n <= state.watched || revealed.has('season' + s.n);
+      const partial = s.n === 1 && state.watched < 1 && !revealed.has('season1');
+      const head = `<header><h3>Season <i>${s.n}</i></h3><span class="facts2">${s.aired} · ${s.eps} episodes</span></header>`;
+      if (partial) return `<article class="season">${head}<p>${s.safeArc}</p><p class="lockmsg">The full arc, including the finale, is hidden. <button class="gated" style="all:unset;color:var(--brass);text-decoration:underline;cursor:pointer" data-season="1">Show anyway</button></p><p class="lesson-line">${s.lesson}</p></article>`;
+      if (!open) return `<article class="season locked">${head}<p class="lockmsg">Spoilers hidden until you've watched season ${s.n}.</p><div><button class="btn ghost small" data-season="${s.n}">Show anyway</button></div></article>`;
+      return `<article class="season">${head}<p>${s.arc}</p><ul>${s.skills.map(k => `<li>${k}</li>`).join('')}</ul><p class="lesson-line">${s.lesson}</p></article>`;
+    }).join('');
+  }
+  $('#seasons').addEventListener('click', e => { const b = e.target.closest('[data-season]'); if (b) { revealed.add('season' + b.dataset.season); renderSeasons(); } });
+
+  const sel = $('#watched');
+  sel.value = String(state.watched);
+  sel.addEventListener('change', () => { state.watched = parseFloat(sel.value); save(); revealed.clear(); refreshJane(); renderSeasons(); });
+
+  // ---------- Library ----------
+  function renderLib(){
+    const seen = new Set(), groups = { Book: [], Paper: [], 'Video & sites': [] };
+    C.modules.forEach(m => m.refs.forEach(r => { if (seen.has(r.t)) return; seen.add(r.t); (groups[r.k] || groups['Video & sites']).push(r); }));
+    groups['Video & sites'].push(
+      { t: 'The Mentalist (Wikipedia)', u: 'https://en.wikipedia.org/wiki/The_Mentalist', why: 'Series overview and season-by-season episode lists.' },
+      { t: 'Patrick Jane (Wikipedia)', u: 'https://en.wikipedia.org/wiki/Patrick_Jane', why: 'Character background and listed skills. Contains spoilers.' }
+    );
+    $('#lib').innerHTML = Object.entries(groups).map(([k, list]) => `<div><h3>${k === 'Book' ? 'Books' : k === 'Paper' ? 'Research papers' : k}</h3><ul>${list.map(r => `<li><a href="${r.u}" target="_blank" rel="noopener">${r.t}</a><span class="why">${r.why}</span></li>`).join('')}</ul></div>`).join('');
+  }
+
+  // ---------- Drill 1: Forer reading ----------
+  function chipGroup(el){
+    el.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; el.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b ? 'true' : 'false')); });
+    return () => el.querySelector('[aria-pressed="true"]').textContent;
+  }
+  const getWord = chipGroup($('#r-word')), getNum = chipGroup($('#r-num'));
+  const READING = [
+    "You have a great deal of potential that you haven't used yet, and part of you knows it.",
+    "You can be outgoing and warm with the right people, but you need time alone to recharge, more than most people realise.",
+    "You're harder on yourself than you are on others. You notice your own mistakes long after everyone else has forgotten them.",
+    "You like some change and variety, and you get restless when life is too predictable, yet you also want a stable base to come back to.",
+    "You've learned that it's unwise to open up too quickly. A few people know the real you; most only see a version of it.",
+    "There have been times you've doubted whether you made the right decision about something important. You're still not entirely sure."
+  ];
+  $('#r-go').addEventListener('click', () => {
+    const open = `A ${$('#r-month').value} birth, the ${getWord().toLowerCase()}, and ${getNum()}. That's an unusual combination, and it says more than you'd think.`;
+    $('#r-text').innerHTML = [open, ...READING].map(t => `<p>${t}</p>`).join('');
+    $('#r-ask').hidden = true; $('#r-out').hidden = false; $('#r-out').classList.add('fade');
+    const rate = $('#r-rate'); rate.innerHTML = '';
+    [1,2,3,4,5].forEach(v => { const b = document.createElement('button'); b.textContent = v; b.setAttribute('aria-label', `Rate ${v} out of 5`); b.onclick = () => { $('#r-yours').textContent = v; $('#r-out').hidden = true; $('#r-reveal').hidden = false; $('#r-reveal').classList.add('fade'); }; rate.appendChild(b); });
+  });
+  $('#r-again').addEventListener('click', () => { $('#r-reveal').hidden = true; $('#r-ask').hidden = false; });
+
+  // ---------- Drill 2: Memory palace ----------
+  const LOCI = ['Front door','Doormat','Hallway mirror','Coat hook','Kitchen sink','Fridge','Dining table','Sofa','Television','Bed'];
+  const POOL = ['anchor','violin','pineapple','candle','umbrella','trumpet','cactus','bicycle','lobster','telescope','teapot','kite','hammer','balloon','crown','snowman','ladder','parrot','compass','toaster','lighthouse','saxophone','penguin','cannon','helmet','banana','typewriter','feather','rocket','camel','lantern','scissors','donut','hourglass','octopus','ice cream','tractor','harp','tiger','wheelbarrow'];
+  let mpMode = 'palace', mpItems = [], mpTimer = null;
+  const stage = $('#mp-stage'), ctr = $('#mp-controls');
+  const norm = s => s.toLowerCase().trim().replace(/[^a-z ]/g, '').replace(/s$/, '');
+  const MP_SUB = {
+    palace: 'Picture the route through your own home. At each stop, imagine the item there doing something strange, loud or funny. Odd images stick.',
+    plain: 'No route this time. Just read the list and try to hold it. Run this once for a baseline, then compare it with your route score.'
+  };
+  function setMode(m){ mpMode = m; $('#mp-mode-palace').setAttribute('aria-pressed', m === 'palace'); $('#mp-mode-plain').setAttribute('aria-pressed', m === 'plain'); mpIdle(); }
+  $('#mp-mode-palace').onclick = () => setMode('palace');
+  $('#mp-mode-plain').onclick = () => setMode('plain');
+  function mpIdle(){
+    clearInterval(mpTimer);
+    $('#mp-sub').textContent = MP_SUB[mpMode];
+    stage.innerHTML = `<div class="loci">${LOCI.map((l, i) => `<div class="locus"><span class="n">${pad(i + 1)}</span>${mpMode === 'palace' ? l : 'item ' + (i + 1)}</div>`).join('')}</div>`;
+    ctr.innerHTML = `<button class="btn" id="mp-start">Start · 90 s</button><span class="label">${mpMode === 'palace' ? 'Route: your home' : 'Control round'}</span>`;
+    $('#mp-start').onclick = mpStudy;
+  }
+  function mpStudy(){
+    mpItems = shuffle(POOL).slice(0, 10);
+    stage.innerHTML = `<div class="loci fade">${mpItems.map((it, i) => `<div class="locus"><span class="n">${pad(i + 1)}</span><span>${mpMode === 'palace' ? LOCI[i] + ' → ' : ''}<b>${it}</b></span></div>`).join('')}</div>`;
+    let t = 90;
+    ctr.innerHTML = `<span class="timer" id="mp-t">90</span><button class="btn ghost" id="mp-ready">I'm ready</button>`;
+    $('#mp-ready').onclick = mpRecall;
+    mpTimer = setInterval(() => { t--; const el = $('#mp-t'); if (el) el.textContent = t; if (t <= 0) mpRecall(); }, 1000);
+  }
+  function mpRecall(){
+    clearInterval(mpTimer);
+    if (mpMode === 'palace') stage.innerHTML = `<p class="sub" style="margin-top:14px">Walk the route. What was waiting at each stop?</p><div class="loci">${LOCI.map((l, i) => `<label class="locus" style="flex-direction:column;align-items:stretch;gap:4px"><span><span class="n">${pad(i + 1)}</span> ${l}</span><input type="text" id="mp-in-${i}" autocomplete="off"></label>`).join('')}</div>`;
+    else stage.innerHTML = `<label class="field"><span>Type every item you remember, separated by commas or new lines. Order doesn't matter.</span><textarea id="mp-free" rows="5"></textarea></label>`;
+    ctr.innerHTML = `<button class="btn" id="mp-check">Check</button>`;
+    $('#mp-check').onclick = mpCheck;
+    const first = stage.querySelector('input,textarea'); if (first) first.focus({ preventScroll: true });
+  }
+  function mpCheck(){
+    let score = 0;
+    if (mpMode === 'palace') {
+      LOCI.forEach((l, i) => {
+        const inp = $('#mp-in-' + i), ok = norm(inp.value) === norm(mpItems[i]);
+        if (ok) score++;
+        const box = inp.parentElement; box.classList.add(ok ? 'ok' : 'miss');
+        if (!ok) { const s = document.createElement('span'); s.className = 'ans'; s.textContent = 'was: ' + mpItems[i]; box.appendChild(s); }
+        inp.disabled = true;
+      });
+    } else {
+      const got = new Set($('#mp-free').value.split(/[,\n]+/).map(norm).filter(Boolean));
+      const hits = mpItems.filter(it => got.has(norm(it)));
+      score = hits.length;
+      stage.insertAdjacentHTML('beforeend', `<p class="sub" style="margin-top:10px">The list: ${mpItems.map(it => hits.includes(it) ? `<b style="color:var(--real)">${it}</b>` : it).join(', ')}</p>`);
+      $('#mp-free').disabled = true;
+    }
+    const msg = score >= 9 ? 'Jane-level. Add a second route.' : score >= 6 ? 'Solid. Make the images stranger and it climbs.' : 'Normal for a first go. Recall usually jumps within a week.';
+    ctr.innerHTML = `<span class="score">${score}/10</span><span class="sub" style="flex:1;min-width:160px">${msg}</span><button class="btn ghost" id="mp-again">New list</button>`;
+    $('#mp-again').onclick = mpStudy;
+  }
+
+  // ---------- Drill 3: Observation ----------
+  const COLORS = { Red: '#c4473a', Blue: '#3b6fb6', Green: '#3f8f5a', Yellow: '#e0b33a' };
+  const WORDS = ['CALL', 'TEA', '4 PM', 'BANK'];
+  const TIMES = [[3,0],[7,30],[10,0],[1,30],[5,0],[9,30],[12,0],[4,30]];
+  let ob = null;
+  function scene(){
+    const s = { mug: pick(Object.keys(COLORS)), note: pick(['Yellow','Green','Blue']), word: pick(WORDS),
+      pens: 1 + Math.floor(Math.random() * 4), books: 1 + Math.floor(Math.random() * 4),
+      time: pick(TIMES), phone: pick(['left','right']), glasses: Math.random() < .5 };
+    const [h, m] = s.time, rad = d => d * Math.PI / 180;
+    const ha = ((h % 12) + m / 60) * 30 - 90, ma = m * 6 - 90;
+    const hx = (a, l) => 300 + Math.cos(rad(a)) * l, hy = (a, l) => 85 + Math.sin(rad(a)) * l;
+    const bc = ['#7a4b3a','#36556e','#5d6b3a','#6e3a52'];
+    let books = ''; for (let i = 0; i < s.books; i++) books += `<rect x="${40 + (i % 2) * 6}" y="${262 - i * 16}" width="110" height="14" rx="2" fill="${bc[i]}"/>`;
+    let pens = ''; for (let i = 0; i < s.pens; i++) pens += `<rect x="${360 + i * 16}" y="250" width="6" height="52" rx="3" fill="#2a2a2a" transform="rotate(${-8 + i * 6} ${363 + i * 16} 302)"/>`;
+    const px = s.phone === 'left' ? 175 : 300;
+    const gl = s.glasses ? `<g stroke="#1d1d1d" stroke-width="3" fill="none"><circle cx="495" cy="292" r="15"/><circle cx="535" cy="292" r="15"/><path d="M510 292h10M480 288l-14-8M550 288l14-8"/></g>` : '';
+    const svg = `<svg viewBox="0 0 600 340" role="img" aria-label="A desk scene">
+      <rect width="600" height="210" fill="#5c6b66"/><rect y="210" width="600" height="130" fill="#8a6748"/><rect y="206" width="600" height="8" fill="#6e5038"/>
+      <circle cx="300" cy="85" r="46" fill="#f2efe6" stroke="#2b2b2b" stroke-width="4"/>
+      ${[0,90,180,270].map(a => `<line x1="${hx(a,38)}" y1="${hy(a,38)}" x2="${hx(a,44)}" y2="${hy(a,44)}" stroke="#2b2b2b" stroke-width="3"/>`).join('')}
+      <line x1="300" y1="85" x2="${hx(ha,24)}" y2="${hy(ha,24)}" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+      <line x1="300" y1="85" x2="${hx(ma,36)}" y2="${hy(ma,36)}" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/>
+      <rect x="440" y="50" width="86" height="80" fill="${COLORS[s.note]}" transform="rotate(4 483 90)"/>
+      <text x="483" y="98" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="500" fill="#1d1d1d" transform="rotate(4 483 90)">${s.word}</text>
+      <rect x="70" y="40" width="110" height="130" fill="#e7e2d4" stroke="#3a3a3a" stroke-width="3"/><path d="M78 160l30-50 22 30 18-20 24 40z" fill="#7d9c8a"/>
+      ${books}
+      <g><rect x="${px}" y="262" width="40" height="70" rx="6" fill="#1f2326"/><rect x="${px + 4}" y="268" width="32" height="56" rx="3" fill="#3d4a55"/></g>
+      <g><rect x="230" y="242" width="52" height="62" rx="6" fill="${COLORS[s.mug]}"/><path d="M282 256c18 0 18 30 0 30" stroke="${COLORS[s.mug]}" stroke-width="7" fill="none"/></g>
+      ${pens}${gl}</svg>`;
+    return { s, svg };
+  }
+  function questions(s){
+    const fmt = ([h, m]) => `${h}:${m ? '30' : '00'}`;
+    const four = (c, pool) => shuffle([c, ...shuffle(pool.filter(x => x !== c)).slice(0, 3)]);
+    return shuffle([
+      { q: 'What colour was the mug?', a: s.mug, o: four(s.mug, Object.keys(COLORS)) },
+      { q: 'How many pens were on the desk?', a: String(s.pens), o: ['1','2','3','4'] },
+      { q: 'How many books were stacked?', a: String(s.books), o: ['1','2','3','4'] },
+      { q: 'What time did the clock show?', a: fmt(s.time), o: four(fmt(s.time), TIMES.map(fmt)) },
+      { q: 'What was written on the sticky note?', a: s.word, o: shuffle(WORDS) },
+      { q: 'Was the phone left or right of the mug?', a: s.phone === 'left' ? 'Left' : 'Right', o: ['Left','Right'] },
+      { q: 'Were there glasses on the desk?', a: s.glasses ? 'Yes' : 'No', o: ['Yes','No'] },
+      { q: 'What colour was the sticky note?', a: s.note, o: ['Yellow','Green','Blue'] }
+    ]).slice(0, 5);
+  }
+  function obIdle(){
+    $('#ob-qs').innerHTML = ''; $('#ob-cover').hidden = false;
+    $('#ob-cover').innerHTML = '<span class="label">Scene hidden</span><span>Press start. You get 10 seconds.</span>';
+    $('#ob-controls').innerHTML = '<button class="btn" id="ob-start">Start · 10 s</button>';
+    $('#ob-start').onclick = obStart;
+  }
+  function obStart(){
+    ob = scene(); $('#ob-svg').innerHTML = ob.svg; $('#ob-cover').hidden = true;
+    $('#ob-controls').innerHTML = '<span class="timer" id="ob-t">10</span>';
+    let t = 10;
+    const iv = setInterval(() => { t--; $('#ob-t').textContent = t; if (t <= 0) { clearInterval(iv); obAsk(); } }, 1000);
+  }
+  function obAsk(){
+    $('#ob-cover').hidden = false;
+    $('#ob-cover').innerHTML = '<span class="label">Scene hidden</span><span>Answer from memory.</span>';
+    $('#ob-controls').innerHTML = '';
+    const qs = questions(ob.s); let answered = 0, right = 0;
+    const box = $('#ob-qs'); box.innerHTML = '';
+    qs.forEach(q => {
+      const d = document.createElement('div'); d.className = 'q fade'; d.style.marginTop = '16px';
+      d.innerHTML = `<p>${q.q}</p><div class="chips">${q.o.map(o => `<button class="chip">${o}</button>`).join('')}</div>`;
+      d.querySelectorAll('.chip').forEach(b => b.onclick = ev => {
+        ev.stopPropagation();
+        if (d.dataset.fin) return; d.dataset.fin = 1; answered++;
+        if (b.textContent === q.a) { right++; b.classList.add('right'); }
+        else { b.classList.add('wrong'); d.querySelectorAll('.chip').forEach(c => { if (c.textContent === q.a) c.classList.add('right'); }); }
+        if (answered === qs.length) obDone(right);
+      });
+      box.appendChild(d);
+    });
+  }
+  function obDone(right){
+    $('#ob-cover').hidden = true;
+    const msg = right === 5 ? 'Perfect scan. Next time, try it in under 10 seconds.' : right >= 3 ? 'Good. Look at the scene again and find what you skipped.' : "That's typical at first. Keep to a fixed scan order.";
+    $('#ob-controls').innerHTML = `<span class="score">${right}/5</span><span class="sub" style="flex:1;min-width:160px">${msg}</span><button class="btn ghost" id="ob-again">New scene</button>`;
+    $('#ob-again').onclick = obIdle;
+  }
+
+  // ---------- Drill 4: Card counting ----------
+  const RANKS = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'], SUITS = [['♠','blk'],['♥','red'],['♦','red'],['♣','blk']];
+  const hilo = r => ['2','3','4','5','6'].includes(r) ? 1 : ['7','8','9'].includes(r) ? 0 : -1;
+  let ccMs = 1500, ccTimer = null;
+  $('#cc-speed').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ccMs = +b.dataset.ms; $('#cc-speed').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  const cardHTML = (r, s) => `<div class="pcard ${s[1]} fade"><span class="r">${r}${s[0]}</span><span class="c">${s[0]}</span><span class="r b">${r}${s[0]}</span></div>`;
+  function ccIdle(){
+    clearInterval(ccTimer);
+    $('#cc-stage').innerHTML = cardHTML('5', SUITS[1]) + '<span class="sub" style="margin-left:18px;max-width:18ch">Example: a 5 is +1. Press deal to start.</span>';
+    $('#cc-controls').innerHTML = '<button class="btn" id="cc-go">Deal 20 cards</button>';
+    $('#cc-go').onclick = ccDeal;
+  }
+  function ccDeal(){
+    const deck = shuffle(RANKS.flatMap(r => SUITS.map(s => [r, s]))).slice(0, 20);
+    let i = 0, count = 0;
+    $('#cc-controls').innerHTML = '<span class="label" id="cc-n">Card 1 of 20</span>';
+    const show = () => {
+      if (i >= deck.length) { clearInterval(ccTimer); return ccAsk(count, deck); }
+      const [r, s] = deck[i]; count += hilo(r);
+      $('#cc-stage').innerHTML = cardHTML(r, s); $('#cc-n').textContent = `Card ${i + 1} of 20`; i++;
+    };
+    show(); ccTimer = setInterval(show, ccMs);
+  }
+  function ccAsk(count, deck){
+    $('#cc-stage').innerHTML = '<span class="sub">What is the running count?</span>';
+    $('#cc-controls').innerHTML = '<input type="text" id="cc-in" inputmode="numeric" placeholder="e.g. -2" style="width:110px"><button class="btn" id="cc-check">Check</button>';
+    const inp = $('#cc-in'); inp.focus({ preventScroll: true });
+    const check = () => {
+      const v = parseInt(inp.value.replace('−', '-'), 10), ok = v === count;
+      $('#cc-stage').innerHTML = `<div style="padding:16px;text-align:center"><span class="score" style="color:var(${ok ? '--real' : '--tv'})">${count > 0 ? '+' + count : count}</span><p class="sub">${ok ? 'Correct. Try the next speed up.' : `You said ${isNaN(v) ? 'nothing' : v}. The cards were: ${deck.map(([r]) => r).join(' ')}`}</p></div>`;
+      $('#cc-controls').innerHTML = '<button class="btn ghost" id="cc-again">Deal again</button>';
+      $('#cc-again').onclick = ccDeal;
+    };
+    $('#cc-check').onclick = check;
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+  }
+
+  // ---------- Drill 5: Name the lever ----------
+  const PRINCIPLES = ['Reciprocity','Commitment','Social proof','Authority','Liking','Scarcity','Unity'];
+  let lv = { set: [], i: 0, right: 0 };
+  function lvStart(){ lv = { set: shuffle(C.levers).slice(0, 6), i: 0, right: 0 }; lvShow(); }
+  function lvShow(){
+    if (lv.i >= lv.set.length) {
+      $('#lv-s').textContent = lv.right === 6 ? 'Six for six. You see the levers now.' : `${lv.right} of 6. Re-read Module 7's list and go again.`;
+      $('#lv-opts').innerHTML = '';
+      $('#lv-controls').innerHTML = `<span class="score">${lv.right}/6</span><button class="btn ghost" id="lv-again">New set</button>`;
+      $('#lv-again').onclick = lvStart; return;
+    }
+    const it = lv.set[lv.i];
+    $('#lv-s').textContent = it.s;
+    $('#lv-opts').innerHTML = PRINCIPLES.map(p => `<button class="chip">${p}</button>`).join('');
+    $('#lv-controls').innerHTML = `<span class="label">${lv.i + 1} of 6 · ${lv.right} right</span>`;
+    let answered = false;
+    $('#lv-opts').querySelectorAll('.chip').forEach(b => b.onclick = ev => {
+      ev.stopPropagation();
+      if (answered) return; answered = true;
+      if (b.textContent === it.a) { lv.right++; b.classList.add('right'); }
+      else { b.classList.add('wrong'); $('#lv-opts').querySelectorAll('.chip').forEach(c => { if (c.textContent === it.a) c.classList.add('right'); }); }
+      $('#lv-controls').innerHTML = `<button class="btn small" id="lv-next">${lv.i + 1 < 6 ? 'Next' : 'See score'}</button>`;
+      $('#lv-next').onclick = () => { lv.i++; lvShow(); };
+    });
+  }
+
+  // ---------- Boot ----------
+  renderMap(); renderModules(); markToc(); renderSeasons(); renderLib();
+  mpIdle(); obIdle(); ccIdle(); lvStart();
+})();
+</script>
+
+</body>
+</html>
